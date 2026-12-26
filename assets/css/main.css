@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    padding: 30px;
+
+    background: #fbfbfa;
+    color: #2b384b;
+
+    font-family:
+        "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        sans-serif;
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.markdown-body {
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+    line-height: 1.5;
+}
+
+.markdown-body pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #f0f0ee;
+    border-radius: 6px;
+}
+
+.markdown-body code {
+    font-family: Consolas, monospace;
+}
+
+.markdown-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+.markdown-body table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+}
