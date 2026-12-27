@@ -279,7 +279,6 @@ Process Explorer, from Sysinternals, shows more details about processes and thre
 - A process security token, such as lists of groups and privileges and the virtualization state
 - Highlighting to show changes in the process, thread, DLLs, and handles list
 - A list of services inside service-hosting processes, including the display name and description
-
 - A list of additional process attributes, such as mitigation policies and their process protection level
 - Processes that are part of a job and job details
 - Processes hosting .NET applications and .NET-specific details, such as the list of AppDomains, loaded assemblies, and CLR performance counters
@@ -290,9 +289,7 @@ Process Explorer, from Sysinternals, shows more details about processes and thre
 - The ability to kill an individual thread
 - Easy identification of which processes were consuming the most CPU over a period of time
 
-![](images/page_31_image_10.webp)
-
-**Note** The Performance Monitor can display process CPU utilization for a given set of processes, but it won't automatically show processes created after the performance-monitoring session has started. Only a manual trace in binary output format can do that.
+> **Note** The Performance Monitor can display process CPU utilization for a given set of processes, but it won't automatically show processes created after the performance-monitoring session has started. Only a manual trace in binary output format can do that.
 
 Process Explorer also provides easy access to information in one place, such as the following:
 
@@ -301,8 +298,8 @@ Process Explorer also provides easy access to information in one place, such as 
 - A list of DLLs (and memory-mapped files) in a process
 - Thread activity within a process
 - User-mode and kernel-mode thread stacks, including the mapping of addresses to names using the Dbghelp.dll that comes with the Debugging Tools for Windows
-• More accurate CPU percentage using the thread cycle count—an even better representation of precise CPU activity, as explained in Chapter 4, “Threads.”
-• Integrity level
+  - More accurate CPU percentage using the thread cycle count—an even better representation of precise CPU activity, as explained in Chapter 4, “Threads.”
+  - Integrity level
 - Memory manager details such as peak commit charge and kernel memory paged and non-paged pool limits (other tools show only current size)
 
 An introductory experiment using Process Explorer follows.
@@ -315,155 +312,32 @@ The first time you run Process Explorer, you should configure symbols. If you do
 
 ![](images/page_32_image_3.webp)
 
-<details>
-<summary>text_image</summary>
+In the preceding example, the on-demand symbol server is used to access symbols and a copy of the symbol files is stored on the local machine in the C:\symbols folder. (You can replace this folder with some other folder, such as on another drive, if free disk space is an issue.) For more information on configuring the use of the symbol server, see [https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588.aspx](https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588.aspx).
 
-Configure Symbols
-Process Explorer uses symbols to resolve function names when displaying thread start addresses and thread stack locations on the Threads tab of a process' properties dialog.
-If you do not require that information you do not need to configure symbols.
-Dbghelp.dll path:
-C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\dbghelp.dll
-Symbols path:
-srv*c:\symbols"http://msdl.microsoft.com/download/symbols
-OK	Cancel
-</details>
-
-In the preceding example, the on-demand symbol server is used to access symbols and a copy of the symbol files is stored on the local machine in the C:\symbols folder. (You can replace this folder with some other folder, such as on another drive, if free disk space is an issue.) For more information on configuring the use of the symbol server, se[e](https://msdn.microsoft.com/en-us/library/windows/desktop/ee416588.aspx) https://msdn.microsoft.com/en-u[s/](https://www.msdn.microsoft.com/en-us/library/windows/desktop/ee416588.aspx)library/windows/desktop/ee416588.aspx.
-
-![](images/page_32_image_5.webp)
-
-**Tip** You can configure the Microsoft symbol server by setting an environment variable named \_NT\_SYMBOL\_PATH to the value shown in the preceding graphic. Various tools look for this variable automatically, such as Process Explorer, the debuggers that are part of the Debugging Tools for Windows, Visual Studio, and others. This will help you avoid having to configure each tool separately.
+> **Tip** You can configure the Microsoft symbol server by setting an environment variable named \_NT\_SYMBOL\_PATH to the value shown in the preceding graphic. Various tools look for this variable automatically, such as Process Explorer, the debuggers that are part of the Debugging Tools for Windows, Visual Studio, and others. This will help you avoid having to configure each tool separately.
 
 When Process Explorer starts, it shows the process tree view by default. You can expand the lower pane to display open handles or mapped DLLs and memory-mapped files. (These are explored in Chapter 5, “Memory management,” and in Chapter 8 in Part 2.) It also shows a tooltip for the process command line and path, which becomes visible when you hover the mouse over the process name. For some types of processes, the tooltip also shows extra information, including the following:
 
 - The services inside a service-hosting process (for example, Svchost.exe)
 - The tasks inside a task-hosting process (for example, TaskHostw.exe)
 - The target of a Rundll32.exe process, used for Control Panel items and other features
-The COM class information when being hosted inside a Dllhost.exe process (also known as the default COM+ surrogate)
-Provider information for Windows Management Instrumentation (WMI) host processes such as WMIPrvSE.exe (see Chapter 8 in Part 2 for more on WMI)
-Package information for Windows Apps processes (processes hosting the Windows Runtime, briefly discussed in “The Windows Runtime” section earlier in this chapter)
+- The COM class information when being hosted inside a Dllhost.exe process (also known as the default COM+ surrogate)
+- Provider information for Windows Management Instrumentation (WMI) host processes such as WMIPrvSE.exe (see Chapter 8 in Part 2 for more on WMI)
+- Package information for Windows Apps processes (processes hosting the Windows Runtime, briefly discussed in “The Windows Runtime” section earlier in this chapter)
 
 ![](images/page_33_image_8.webp)
 
-<details>
-<summary>text_image</summary>
-
-Process Explorer - Sysinternals: www.sysinternals.com [MIDDLEAST\pavely]
-File Options View Process Find Users Help
-Process
-services.exe
-SettingSyncHost.exe
-ShellExperienceHost.exe
-sihost.exe
-SkypeHost.exe
-slack.exe
-slack.exe
-slack.exe
-slack.exe
-slack.exe
-slack.exe
-slack.exe
-smss.exe
-SnippingTool.exe
-splwow64.exe
-spoolsv.exe
-sqlwriter.exe
-StandardCollector.Service.exe
-sublime_text.exe
-svchost.exe
-svchost.exe
-svchost.exe
-svchost.exe
-svchost.exe
-Command Line:
-C:\WINDOWS\system32\svchost.exe -k LocalService (LocalService)
-Services:
-COM+ Event System [EventSystem]
-Diagnostic Service Host [WdiServiceHost]
-Network Store Interface Service [ns]
-Network List Service [netprofm]
-Secure Socket Tunneling Protocol Service [Sstpsvc]
-Windows Font Cache Service [FontCache]
-WebClient [WebClient]
-WinHTTP Web Proxy Auto-Discovery Service [WinHttpAutoProxySvc]
-Windows License Manager Service [LicenseManager]
-Start Time
-Private Bytes
-Working Set
-Description
-7,248 K
-12,916 K Services and Controller app
-2,448 K
-5,408 K Host Process for Setting Synchronization
-35,100 K
-83,280 K Windows Shell Experience Host
-8,296 K
-25,912 K Shell Infrastructure Host
-5,988 K
-1,312 K Microsoft Skype
-49,148 K
-79,972 K Slack
-36,336 K Slack
-11,764 K Slack
-60,180 K
-76,900 K Slack
-91,828 K
-116,100 K Slack
-368 K
-1,220 K Windows Session Manager
-3,756 K
-34,024 K Snipping Tool
-4,952 K
-16,552 K Print driver host for applications
-13,024 K Spooler SubSystem App
-1,764 K
-8,232 K SQL Server VSS Writer - 64 Bit
-6,456 K
-13,976 K Microsoft (R) Visual Studio Standard Collector
-20,908 K
-35,840 K Sublime Text
-9,848 K
-23,996 K Host Process for Windows Services
-9,460 K
-15,740 K Host Process for Windows Services
-226,756 K
-264,820 K Host Process for Windows Services
-97,484 K
-109,668 K Host Process for Windows Services
-226,108 K
-244,060 K Host Process for Windows Services
-14,764 K
-37,568 K Host Process for Windows Services
-3,288 K
-10,972 K Host Process for Windows Services
-25,848 K
-38,772 K Host Process for Windows Services
-20,452 K
-36,296 K Host Process for Windows Services
-3,992 K
-10,744 K Host Process for Windows Services
-4,508 K
-11,548 K Host Process for Windows Services
-126,988 K
-9,840 K Host Process for Windows Services
-7,876 K
-21,528 K Host Process for Windows Services
-11,320 K
-38,284 K Host Process for Windows Services
-</details>
-
 Here are a few steps to walk you through some basic capabilities of Process Explorer:
 
-**1.** Notice that processes hosting services are highlighted by default in pink. Your own processes are highlighted in blue. You can change these colors by opening the drop-down menu, selecting **Options**, and choosing **Configure Colors**.
-**2.** Hover your mouse pointer over the image name for processes. Notice that the tooltip displays the full path. As noted, certain types of processes have additional details in the tooltip.
+1. Notice that processes hosting services are highlighted by default in pink. Your own processes are highlighted in blue. You can change these colors by opening the drop-down menu, selecting **Options**, and choosing **Configure Colors**.
+2. Hover your mouse pointer over the image name for processes. Notice that the tooltip displays the full path. As noted, certain types of processes have additional details in the tooltip.
+3. In the Process Image tab, click **View**, choose **Select Columns**, and add the image path.
+4. Click the **Process** column head to sort the processes. Notice that the tree view disappears. (You can either display the tree view or sort by any of the columns shown.) Click the **Process** column head again to sort from Z to A. Click it a third time to return the display to tree view.
+5. Open the **View** menu and deselect **Show Processes from All Users** to show only your processes.
+6. Click the **Options** menu, choose **Difference Highlight Duration**, and change the value to 3 seconds. Then launch a new process (anything). Notice that the new process is highlighted in green for 3 seconds. Exit this new process, and notice that the process is highlighted in red for 3 seconds before disappearing from the display. This can be useful for seeing processes being created and exiting on your system.
+7. Double-click a process and explore the various tabs available from the process properties display. (These will be referenced in various experiments throughout the book where the information being shown is being explained.)
 
-**3.** In the Process Image tab, click **View**, choose **Select Columns**, and add the image path.
-**4.** Click the **Process** column head to sort the processes. Notice that the tree view disappears. (You can either display the tree view or sort by any of the columns shown.) Click the **Process** column head again to sort from Z to A. Click it a third time to return the display to tree view.
-**5.** Open the **View** menu and deselect **Show Processes from All Users** to show only your processes.
-**6.** Click the **Options** menu, choose **Difference Highlight Duration**, and change the value to 3 seconds. Then launch a new process (anything). Notice that the new process is highlighted in green for 3 seconds. Exit this new process, and notice that the process is highlighted in red for 3 seconds before disappearing from the display. This can be useful for seeing processes being created and exiting on your system.
-**7.** Double-click a process and explore the various tabs available from the process properties display. (These will be referenced in various experiments throughout the book where the information being shown is being explained.)
-
-## Threads
+### Threads
 
 A thread is an entity within a process that Windows schedules for execution. Without it, the process's program can't run. A thread includes the following essential components:
 
@@ -478,15 +352,15 @@ The volatile registers, stacks, and private storage area are called the thread's
 
 Because switching execution from one thread to another involves the kernel scheduler, it can be an expensive operation, especially if two threads are often switching between each other. Windows implements two mechanisms to reduce this cost: fibers and user-mode scheduling (UMS).
 
-**Note** The threads of a 32-bit application running on a 64-bit version of Windows will contain both 32-bit and 64-bit contexts, which Wow64 (Windows on Windows) will use to switch the application from running in 32-bit to 64-bit mode when required. These threads will have two user stacks and two CONTEXT blocks, and the usual Windows API functions will return the 64-bit context instead. The Wow64GetThreadContext function, however, will return the 32-bit context. See Chapter 8 in Part 2 for more information on Wow64.
+> **Note** The threads of a 32-bit application running on a 64-bit version of Windows will contain both 32-bit and 64-bit contexts, which Wow64 (Windows on Windows) will use to switch the application from running in 32-bit to 64-bit mode when required. These threads will have two user stacks and two CONTEXT blocks, and the usual Windows API functions will return the 64-bit context instead. The Wow64GetThreadContext function, however, will return the 32-bit context. See Chapter 8 in Part 2 for more information on Wow64.
 
-## Fibers
+#### Fibers
 
 Fibers allow an application to schedule its own threads of execution rather than rely on the prioritybased scheduling mechanism built into Windows. Fibers are often called lightweight threads. In terms of scheduling, they're invisible to the kernel because they're implemented in user mode in Kernel32. dll. To use fibers, you first make a call to the Windows ConvertThreadToFiber function. This function converts the thread to a running fiber. Afterward, the newly converted fiber can create additional fibers via the CreateFiber function. (Each fiber can have its own set of fibers.) Unlike a thread, however, a fiber doesn't begin execution until it's manually selected through a call to the SwitchToFiber function. The new fiber runs until it exits or until it calls SwitchToFiber, again selecting another fiber to run. For more information, see the Windows SDK documentation on fiber functions.
 
-**Note** Using fibers is usually not a good idea. This is because they are invisible to the kernel. They also have issues such as sharing thread local storage (TLS) because several fibers can be running on the same thread. Although fiber local storage (FLS) exists, this does not solve all sharing issues, and I/O-bound fibers will perform poorly regardless. Additionally, fibers cannot run concurrently on more than one processor, and are limited to cooperative multi-tasking only. In most scenarios, it's best to let the Windows kernel handle scheduling by using the appropriate threads for the task at hand.
+> **Note** Using fibers is usually not a good idea. This is because they are invisible to the kernel. They also have issues such as sharing thread local storage (TLS) because several fibers can be running on the same thread. Although fiber local storage (FLS) exists, this does not solve all sharing issues, and I/O-bound fibers will perform poorly regardless. Additionally, fibers cannot run concurrently on more than one processor, and are limited to cooperative multi-tasking only. In most scenarios, it's best to let the Windows kernel handle scheduling by using the appropriate threads for the task at hand.
 
-## User-mode scheduling threads
+#### User-mode scheduling threads
 
 User-mode scheduling (UMS) threads, which are available only on 64-bit versions of Windows, provide the same basic advantages as fibers—and only a few of the disadvantages. UMS threads have their own kernel thread state and are therefore visible to the kernel, which allows multiple UMS threads to issue blocking system calls and share and contend on resources. Or, when two or more UMS threads need to perform work in user mode, they can periodically switch execution contexts (by yielding from one thread to another) in user mode rather than involving the scheduler. From the kernel's perspective, the same kernel thread is still running and nothing has changed. When a UMS thread performs an operation that requires entering the kernel (such as a system call), it switches to its dedicated kernel-mode thread (called a directed context switch). While concurrent UMS threads still cannot run on multiple processors, they do follow a pre-emptible model that's not solely cooperative.
 
@@ -496,37 +370,21 @@ In addition to a private address space and one or more threads, each process has
 
 ![](images/page_36_image_2.webp)
 
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph LR
-  A["Access Token"] --> B["VAD"]
-  A --> C["Handle Table"]
-  C --> D["Object"]
-  C --> E["Object"]
-  C --> F["Thread"]
-  F --> G["Thread"]
-  G --> H["Thread"]
-  H --> I["Access Token"]
-```
-</details>
-
 FIGURE 1-2 A process and its resources.
 
 Each process's security context is stored in an object called an access token. The process access token contains the security identification and credentials for the process. By default, threads don't have their own access token, but they can obtain one, thus allowing individual threads to impersonate the security context of another process—including processes on a remote Windows system—without affecting other threads in the process. (See Chapter 7 for more details on process and thread security.)
 
 The virtual address descriptors (VADs) are data structures that the memory manager uses to keep track of the virtual addresses the process is using. These data structures are described in more depth in Chapter 5.
 
-## Jobs
+### Jobs
 
 Windows provides an extension to the process model called a job. A job object's main function is to allow the management and manipulation of groups of processes as a unit. A job object allows control of certain attributes and provides limits for the process or processes associated with the job. It also records basic accounting information for all processes associated with the job and for all processes that were associated with the job but have since terminated. In some ways, the job object compensates for the lack of a structured process tree in Windows—yet in many ways it is more powerful than a UNIX-style process tree.
 
-**Note** Process Explorer can show processes managed by a job using a default color of brown, but it's not enabled by default (to enable it, open the **Options** menu and choose **Configure Colors**). Furthermore, the property pages of such a process have an additional Job tab that gives information on the job object itself.
+> **Note** Process Explorer can show processes managed by a job using a default color of brown, but it's not enabled by default (to enable it, open the **Options** menu and choose **Configure Colors**). Furthermore, the property pages of such a process have an additional Job tab that gives information on the job object itself.
 
 You'll find out much more about the internal structure of processes and jobs in Chapter 3 and about threads and thread-scheduling algorithms in Chapter 4.
 
-## Virtual memory
+### Virtual memory
 
 Windows implements a virtual memory system based on a flat (linear) address space that provides each process with the illusion of having its own large, private address space. Virtual memory provides a logical view of memory that might not correspond to its physical layout. At run time, the memory manager— with assistance from hardware—translates, or maps, the virtual addresses into physical addresses, where the data is actually stored. By controlling the protection and mapping, the OS can ensure that individual processes don't bump into each other or overwrite OS data.
 
@@ -536,49 +394,11 @@ Applications don't have to be altered in any way to take advantage of paging bec
 
 ![](images/page_37_image_7.webp)
 
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph LR
-  subgraph Process_A["Process A"]
-    A1["Virtual Memory"]
-    A2["Physical Memory"]
-    A3["Disk"]
-  end
-
-  subgraph Process_B["Process B"]
-    B1["Virtual Memory"]
-    B2["Physical Memory"]
-  end
-
-  A1 --> A2
-  A2 --> A3
-  A3 --> B1
-  A3 --> B2
-  B1 --> A2
-  B1 --> A3
-  B2 --> A2
-  B2 --> A3
-```
-</details>
-
 FIGURE 1-3 Mapping virtual memory to physical memory with paging.
 
 The size of the virtual address space varies for each hardware platform. On 32-bit x86 systems, the total virtual address space has a theoretical maximum of 4 GB. By default, Windows allocates the lower half of this address space (addresses 0x00000000 through 0x7FFFFFFF) to processes for their unique private storage and the upper half (addresses 0x80000000 through 0xFFFFFFFF) for its own protected OS memory utilization. The mappings of the lower half change to reflect the virtual address space of the currently executing process, but (most of) the mappings of the upper half always consist of the OS's virtual memory. Windows supports boot-time options, such as the increaseuserva qualifier in the Boot Configuration Database (described in Chapter 5), that give processes running specially marked programs the ability to use up to 3 GB of private address space, leaving 1 GB for the OS. (By “specially marked,” we mean the large address space‒aware flag must be set in the header of the executable image.) This option allows applications such as database servers to keep larger portions of a database in the process address space, thus reducing the need to map subset views of the database on disk and therefore increasing overall performance (although in certain cases, the loss of 1 GB for the system can cause more pronounced system-wide performance losses). Figure 1-4 shows the two typical virtual address space layouts supported by 32-bit Windows. (The increaseuserva option allows executable images marked with the large address space–aware flag to use anywhere from 2 to 3 GB.)
 
 ![](images/page_38_chart_1.webp)
-
-<details>
-<summary>bar_stacked</summary>
-
-| Configuration | Address Allocation |
-| --- | --- |
-| 2 GB System Space (Default) | High addresses |
-| 1 GB System Space (Optional) | Low addresses |
-| 2 GB User Process Space (Default) | Low addresses |
-| 3 GB User Process Space (Optional) | Low addresses |
-</details>
 
 FIGURE 1-4 Typical address space layouts for 32-bit Windows.
 
@@ -588,29 +408,17 @@ Although 3 GB is better than 2 GB, it's still not enough virtual address space t
 
 ![](images/page_39_chart_1.webp)
 
-<details>
-<summary>bar_stacked</summary>
-
-| Category | Windows 8 (64 bit) | Windows 8.1+ (64 bit) |
-| --- | --- | --- |
-| System Space | 8 TB | 128 TB |
-| Unmapped | — | — |
-| User Process Space | 8 TB | 128 TB |
-</details>
-
 FIGURE 1-5 Address space layouts for 64-bit Windows.
 
 Details of the implementation of the memory manager, including how address translation works and how Windows manages physical memory, are described in Chapter 5.
 
-## Kernel mode vs. user mode
+### Kernel mode vs. user mode
 
 To protect user applications from accessing and/or modifying critical OS data, Windows uses two processor access modes (even if the processor on which Windows is running supports more than two): user mode and kernel mode. User application code runs in user mode, whereas OS code (such as system services and device drivers) runs in kernel mode. Kernel mode refers to a mode of execution in a processor that grants access to all system memory and all CPU instructions. Some processors differentiate between such modes by using the term code privilege level or ring level, while others use terms such as supervisor mode and application mode. Regardless of what it's called, by providing the operating system kernel with a higher privilege level than user mode applications have, the processor provides a necessary foundation for OS designers to ensure that a misbehaving application can't disrupt the stability of the system as a whole.
 
-![](images/page_39_image_6.webp)
+> **Note** The architectures of the x86 and x64 processors define four privilege levels (or rings) to protect system code and data from being overwritten either inadvertently or maliciously by code of lesser privilege. Windows uses privilege level 0 (or ring 0) for kernel mode and privilege level 3 (or ring 3) for user mode. The reason Windows uses only two levels is that some hardware architectures, such as ARM today and MIPS/Alpha in the past, implemented only two privilege levels. Settling on the lowest minimum bar allowed for a more efficient and portable architecture, especially as the other x86/x64 ring levels do not provide the same guarantees as the ring 0/ring 3 divide.
 
-**Note** The architectures of the x86 and x64 processors define four privilege levels (or rings) to protect system code and data from being overwritten either inadvertently or maliciously by code of lesser privilege. Windows uses privilege level 0 (or ring 0) for kernel mode and privilege level 3 (or ring 3) for user mode. The reason Windows uses only two levels is that some hardware architectures, such as ARM today and MIPS/Alpha in the past, implemented only two privilege levels. Settling on the lowest minimum bar allowed for a more efficient and portable architecture, especially as the other x86/x64 ring levels do not provide the same guarantees as the ring 0/ring 3 divide.
-
-Although each Windows process has its own private memory space, the kernel-mode OS and device-driver code share a single virtual address space. Each page in virtual memory is tagged to indicate what access mode the processor must be in to read and/or write the page. Pages in system space can be accessed only from kernel mode, whereas all pages in the user address space are accessible from user mode and kernel mode. Read-only pages (such as those that contain static data) are not writable from any mode. Additionally, on processors that support no-execute memory protection, Windows marks pages containing data as non-executable, thus preventing inadvertent or malicious code execution in data areas (if this feature, Data Execution Prevention [DEP] is enabled).
+Although each Windows process has its own private memory space, the kernel-mode OS and device-driver code share a single virtual address space. Each page in virtual memory is tagged to indicate what access mode the processor must be in to read and/or write the page. Pages in system space can be accessed only from kernel mode, whereas all pages in the user address space are accessible from user mode and kernel mode. Read-only pages (such as those that contain static data) are not writable from any mode. Additionally, on processors that support no-execute memory protection, Windows marks pages containing data as non-executable, thus preventing inadvertent or malicious code execution in data areas (if this feature, Data Execution Prevention \[DEP\] is enabled).
 
 Windows doesn't provide any protection for private read/write system memory being used by components running in kernel mode. In other words, once in kernel mode, OS and device-driver code has complete access to system-space memory and can bypass Windows security to access objects. Because the bulk of the Windows OS code runs in kernel mode, it is vital that components that run in kernel mode be carefully designed and tested to ensure they don't violate system security or cause system instability.
 
@@ -626,9 +434,7 @@ Certain vendors, platforms, and even enterprise configurations of Windows can ha
 
 As you'll see in Chapter 2, “System architecture,” user applications switch from user mode to kernel mode when they make a system service call. For example, a Windows ReadFile function eventually needs to call the internal Windows routine that actually handles reading data from a file. That routine, because it accesses internal system data structures, must run in kernel mode. The use of a special processor instruction triggers the transition from user mode to kernel mode and causes the processor to enter the system service dispatching code in the kernel. This in turn calls the appropriate internal function in Ntoskrnl.exe or Win32k.sys. Before returning control to the user thread, the processor mode is switched back to user mode. In this way, the OS protects itself and its data from perusal and modification by user processes.
 
-![](images/page_41_image_3.webp)
-
-**Note** A transition from user mode to kernel mode (and back) does not affect thread scheduling per se. A mode transition is not a context switch. Further details on system service dispatching are included in Chapter 2.
+> **Note** A transition from user mode to kernel mode (and back) does not affect thread scheduling per se. A mode transition is not a context switch. Further details on system service dispatching are included in Chapter 2.
 
 Thus, it's normal for a user thread to spend part of its time executing in user mode and part in kernel mode. In fact, because the bulk of the graphics and windowing system also runs in kernel mode, graphics-intensive applications spend more of their time in kernel mode than in user mode. An easy way to test this is to run a graphics-intensive application such as Microsoft Paint and watch the time split between user mode and kernel mode using one of the performance counters listed in Table 1-3. More advanced applications can use newer technologies such as Direct2D and DirectComposition, which perform bulk computations in user mode and send only the raw surface data to the kernel. This reduces the time spent transitioning between user and kernel modes.
 
@@ -647,53 +453,35 @@ TABLE 1-3 Mode-related performance counters
 
 You can use the Performance Monitor to see how much time your system spends executing in kernel mode versus in user mode. Follow these steps:
 
-**1.** Open the **Start** menu and type **Run Performance Monitor** (it should be suggested before you finish typing) to run Performance Monitor.
-**2.** Select the **Performance Monitor** node under Performance/Monitoring Tools in the tree on the left side.
-**3.** To delete the default counter showing the total CPU time, click the **Delete** button on the toolbar or press the **Suppr** key on the keyboard.
-**4.** Click the **Add (+)** button on the toolbar.
-**5.** Expand the **Processor** counter section, click the **% Privileged Time** counter, and, while holding down the **Ctrl** key, click the **% User Time** counter.
-**6.** Click **Add**, and then click **OK**.
-**7.** Open a command prompt and type **dir \\%computername%\c\$ /s** to run a directory scan of your C drive.
+1. Open the **Start** menu and type **Run Performance Monitor** (it should be suggested before you finish typing) to run Performance Monitor.
+2. Select the **Performance Monitor** node under Performance/Monitoring Tools in the tree on the left side.
+3. To delete the default counter showing the total CPU time, click the **Delete** button on the toolbar or press the **Suppr** key on the keyboard.
+4. Click the **Add (+)** button on the toolbar.
+5. Expand the **Processor** counter section, click the **% Privileged Time** counter, and, while holding down the **Ctrl** key, click the **% User Time** counter.
+6. Click **Add**, and then click **OK**.
+7. Open a command prompt and type **dir \\%computername%\c\$ /s** to run a directory scan of your C drive.
 
 ![](images/page_42_chart_10.webp)
 
-<details>
-<summary>line</summary>
-
-| Time | Privileged Time | % User Time |
-| --- | --- | --- |
-| 10:16:52 | ~30 | ~35 |
-| 10:17:05 | ~28 | ~28 |
-| 10:17:15 | ~25 | ~25 |
-| 10:17:25 | ~28 | ~45 |
-| 10:17:35 | ~22 | ~10 |
-| 10:17:45 | ~20 | ~5 |
-| 10:16:15 | ~20 | ~25 |
-| 10:16:25 | ~40 | ~15 |
-| 10:16:35 | ~40 | ~18 |
-| 1... | ~25 | ~43 |
-| 10:16:51 | ~25 | ~20 |
-</details>
-
-**8.** When you're finished, close the tool.
+8. When you're finished, close the tool.
 
 You can also quickly see this by using Task Manager. Just click the **Performance** tab, rightclick the CPU graph, and select **Show Kernel Times**. The CPU usage bar will show kernel-mode CPU time usage in a darker shade of light blue.
 
 To see how the Performance Monitor itself uses kernel time and user time, run it again, but add the individual process counters % User Time and % Privileged Time for every process in the system:
 
-**1.** If it's not already running, run the Performance Monitor again. (If it is already running, start with a blank display by right-clicking in the graph area and selecting **Remove All Counters**.)
-**2.** Click the **Add** button on the toolbar.
-**3.** In the available counters area, expand the **Process** section.
-**4.** Select the **% Privileged Time** and **% User Time** counters.
-**5.** Select a few processes in the Instance box (such as **mmc**, **csrss**, and **Idle**).
-**6.** Click **Add**, and then click **OK**.
-**7.** Move the mouse rapidly back and forth.
-**8.** Press **Ctrl+H** to turn on highlighting mode. This highlights the currently selected counter in black.
-**9.** Scroll through the counters at the bottom of the display to identify the processes whose threads were running when you moved the mouse, and note whether they were running in user mode or kernel mode.
+1. If it's not already running, run the Performance Monitor again. (If it is already running, start with a blank display by right-clicking in the graph area and selecting **Remove All Counters**.)
+2. Click the **Add** button on the toolbar.
+3. In the available counters area, expand the **Process** section.
+4. Select the **% Privileged Time** and **% User Time** counters.
+5. Select a few processes in the Instance box (such as **mmc**, **csrss**, and **Idle**).
+6. Click **Add**, and then click **OK**.
+7. Move the mouse rapidly back and forth.
+8. Press **Ctrl+H** to turn on highlighting mode. This highlights the currently selected counter in black.
+9. Scroll through the counters at the bottom of the display to identify the processes whose threads were running when you moved the mouse, and note whether they were running in user mode or kernel mode.
 
 When you move the mouse, you should see the kernel-mode and user-mode time increase in the Instance column of the mmc process in the Process Monitor. This is because the process is executing application code in user mode and calling Windows functions that run in kernel mode. You'll also notice kernel-mode thread activity in a process named csrss when you move the mouse. This activity occurs because the Windows subsystem's kernel-mode raw input thread, which handles keyboard and mouse input, is attached to this process. (See Chapter 2 for more information about system threads and subsystems.) Finally, the Idle process that you see spending nearly 100 percent of its time in kernel mode isn't really a process—it's a fake process used to account for idle CPU cycles. As you can observe from the mode in which the threads in the Idle process run, when Windows has nothing to do, it does it in kernel mode.
 
-## Hypervisor
+### Hypervisor
 
 Recent shifts in application and software models, such as the introduction of cloud-based services and the pervasiveness of IoT devices, have resulted in the need for operating systems and hardware vendors to figure out more efficient ways to virtualize other OS guests on the host hardware of the machine,
 
@@ -704,20 +492,20 @@ To provide such virtualization services, almost all modern solutions employ the 
 Due to its highly privileged nature, and because it has access even greater than the kernel itself, a hypervisor has a distinct advantage that goes beyond merely running multiple guest instances of other operating systems: It can protect and monitor a single host instance to offer assurances and guarantees beyond what the kernel provides. In Windows 10, Microsoft now leverages the Hyper-V hypervisor to provide a new set of services known as virtualization-based security (VBS):
 
 - **Device Guard** This provides Hypervisor Code Integrity (HVCI) for stronger code-signing guarantees over KMCS alone, and allows for the customization of the signature policy of the Windows OS, for both user-mode and kernel-mode code.
-**Hyper Guard** This protects key kernel-related and hypervisor-related data structures and code.
+- **Hyper Guard** This protects key kernel-related and hypervisor-related data structures and code.
 - **Credential Guard** This prevents unauthorized access to domain account credentials and secrets, combined with secure biometrics.
 - **Application Guard** This provides an even stronger sandbox for the Microsoft Edge browser.
 - **Host Guardian and Shielded Fabric** These leverage a virtual TPM (v-TPM) to protect a virtual machine from the infrastructure it's running on.
 
 Additionally, the Hyper-V hypervisor enables certain key kernel mitigations against exploits and other attackers. The key advantage of all these technologies is that unlike previous kernel-based security improvements, they are not vulnerable to malicious or badly written drivers, regardless of whether they are signed or not. This makes them highly resilient against today's advanced adversaries. This is possible due to the hypervisor's implementation of Virtual Trust Levels (VTLs). Because the normal operating system and its components are in a less privileged mode (VTL 0), but these VBS technologies run at VTL 1 (a higher privilege), they cannot be affected even by kernel mode code. As such, code remains within the realm of the VTL 0 privilege space. In this way, you can think of VTLs as orthogonal to the processor's privilege levels: kernel and user mode exist within each VTL, and the hypervisor manages privileges across VTLs. Chapter 2 covers additional details on the hypervisor-assisted architecture, and Chapter 7 discusses these VBS security mechanisms in detail.
 
-## Firmware
+### Firmware
 
 Windows components increasingly rely on the security of the operating system and its kernel, and the latter now relies on the protection of the hypervisor. A question arises of what can ensure these components are loaded securely and can authenticate their contents. This is typically the job of the boot loader, but it, too, needs the same level of authenticity checking, creating an increasingly complicated hierarchy of trust.
 
 What, then, provides a root chain of trust that can guarantee an unencumbered boot process? In modern Windows 8 and later systems, this falls under the purview of the system firmware, which must be UEFI-based on certified systems. As part of the UEFI standard, which Windows dictates (UEFI 2.3.1b; see [http://www.uefi.org](http://www.uefi.org) for more information), a secure boot implementation with strong guarantees and requirements around the signature qualities of the boot-related software must be present. Through this verification process, Windows components are guaranteed to load securely from the very beginning of the boot process. In addition, technologies such as Trusted Platform Module (TPM) can measure the process to provide attestation (both local and remote). Through partnerships with the industry, Microsoft manages the whitelist and blacklist of the UEFI secure boot component in case of boot software errors or compromise, and Windows updates now include firmware updates as well. Although we won't talk about firmware again until Chapter 11, “Startup and shutdown,” in Part 2, it's important now to state its significance in modern Windows architecture, through the guarantees its meant to provide.
 
-## Terminal Services and multiple sessions
+### Terminal Services and multiple sessions
 
 Terminal Services refers to the support in Windows for multiple interactive user sessions on a single system. With Windows Terminal Services, a remote user can establish a session on another machine, log in, and run applications on the server. The server transmits the graphical user interface (GUI) to the client (as well as other configurable resources such as audio and clipboard), and the client transmits the user's input back to the server. (Similar to the X Window System, Windows permits running individual applications on a server system with the display remoted to the client instead of remoting the entire desktop.)
 
@@ -733,15 +521,13 @@ For applications that want to be aware of running in a terminal server session, 
 
 Chapter 2 briefly describes how sessions are created and contains some experiments showing how to view session information with various tools, including the kernel debugger. The “Object manager” section in Chapter 8 in Part 2 describes how the system namespace for objects is instantiated on a per-session basis and how applications that need to be aware of other instances of themselves on the same system can accomplish that. Finally, Chapter 5 covers how the memory manager sets up and manages session-wide data.
 
-## Objects and handles
+### Objects and handles
 
 In the Windows OS, a kernel object is a single, run-time instance of a statically defined object type. An object type comprises a system-defined data type, functions that operate on instances of the data type, and a set of object attributes. If you write Windows applications, you might encounter process, thread, file, and event objects, to name just a few examples. These objects are based on lower-level objects that Windows creates and manages. In Windows, a process is an instance of the process object type, a file is an instance of the file object type, and so on.
 
 An object attribute is a field of data in an object that partially defines the object's state. An object of type process, for example, would have attributes that include the process ID, a base scheduling priority, and a pointer to an access token object. Object methods, the means for manipulating objects, usually read or change object attributes. For example, the open method for a process would accept a process identifier as input and return a pointer to the object as output.
 
-![](images/page_46_image_6.webp)
-
-**Note** There is a parameter named ObjectAttributes that a caller supplies when creating an object using the kernel object manager APIs. That parameter shouldn't be confused with the more general meaning of the term as used in this book, however.
+> **Note** There is a parameter named ObjectAttributes that a caller supplies when creating an object using the kernel object manager APIs. That parameter shouldn't be confused with the more general meaning of the term as used in this book, however.
 
 The most fundamental difference between an object and an ordinary data structure is that the internal structure of an object is opaque. You must call an object service to get data out of or put data into an object. You can't directly read or change data inside an object. This difference separates the underlying implementation of the object from code that merely uses it, a technique that allows object implementations to be changed easily over time.
 
@@ -750,11 +536,11 @@ Objects, through the help of a kernel component called the object manager, provi
 - Providing human-readable names for system resources
 - Sharing resources and data among processes
 - Protecting resources from unauthorized access
-Reference tracking, which allows the system to recognize when an object is no longer in use so that it can be automatically deallocated
+- Reference tracking, which allows the system to recognize when an object is no longer in use so that it can be automatically deallocated
 
 Not all data structures in the Windows OS are objects. Only data that needs to be shared, protected, named, or made visible to user-mode programs (via system services) is placed in objects. Structures used by only one component of the OS to implement internal functions are not objects. Objects and handles (references to instances of an object) are discussed in more detail in Chapter 8 in Part 2.
 
-## Security
+### Security
 
 Windows was designed from the start to be secure and to meet the requirements of various formal government and industry security ratings, such as the Common Criteria for Information Technology Security Evaluation (CCITSE) specification. Achieving a government-approved security rating allows an OS to compete in that arena. Of course, many of these capabilities are advantageous features for any multiuser system.
 
@@ -767,12 +553,8 @@ The core security capabilities of Windows include:
 
 Windows has three forms of access control over objects:
 
-- **Discretionary access control** This is the protection mechanism that most people think of when they think of OS security. It's the method by which owners of objects (such as files or printers) grant or deny access to others. When users log in, they are given a set of security credentials, or a security context. When they attempt to access objects, their security context is compared to the access control list on the object they are trying to access to determine whether they have permission to perform the requested operation. With Windows Server 2012 and Windows 8, this form of discretionary control is further improved by implementing attributebased access control (also called Dynamic Access Control). However, a resource's access control list does not necessarily identify individual users and groups. Instead, it identifies required
-
-attributes or claims that grant access to a resource, such as “Clearance Level: Top Secret” or “Seniority: 10 Years.” With the ability to populate such attributes automatically by parsing SQL databases and schemas through Active Directory, this significantly more elegant and flexible security model helps organizations avoid cumbersome manual group management and group hierarchies.
-
-**Privileged access control** This is necessary for those times when discretionary access control is not enough. It's a method of ensuring that someone can get to protected objects if the owner isn't available. For example, if an employee leaves a company, the administrator needs a way to gain access to files that might have been accessible only to that employee. In that case, under Windows, the administrator can take ownership of the file so that they can manage its rights as necessary.
-
+- **Discretionary access control** This is the protection mechanism that most people think of when they think of OS security. It's the method by which owners of objects (such as files or printers) grant or deny access to others. When users log in, they are given a set of security credentials, or a security context. When they attempt to access objects, their security context is compared to the access control list on the object they are trying to access to determine whether they have permission to perform the requested operation. With Windows Server 2012 and Windows 8, this form of discretionary control is further improved by implementing attributebased access control (also called Dynamic Access Control). However, a resource's access control list does not necessarily identify individual users and groups. Instead, it identifies required attributes or claims that grant access to a resource, such as “Clearance Level: Top Secret” or “Seniority: 10 Years.” With the ability to populate such attributes automatically by parsing SQL databases and schemas through Active Directory, this significantly more elegant and flexible security model helps organizations avoid cumbersome manual group management and group hierarchies.
+- **Privileged access control** This is necessary for those times when discretionary access control is not enough. It's a method of ensuring that someone can get to protected objects if the owner isn't available. For example, if an employee leaves a company, the administrator needs a way to gain access to files that might have been accessible only to that employee. In that case, under Windows, the administrator can take ownership of the file so that they can manage its rights as necessary.
 - **Mandatory integrity control** This is required when an additional level of security control is needed to protect objects that are being accessed from within the same user account. It's used for everything from providing part of the sandboxing technology for Windows Apps (see the upcoming discussion), to isolating Protected Mode Internet Explorer (and other browsers) from a user's configuration, to protecting objects created by an elevated administrator account from access by a non-elevated administrator account. (See Chapter 7 for more information on User Account Control.)
 
 Starting with Windows 8, a sandbox called an AppContainer is used to host Windows Apps, which provides isolation with relation to other AppContainers and non–Windows Apps processes. Code in AppContainers can communicate with brokers (non-isolated processes running with the user's credentials) and sometimes other AppContainers or processes through well-defined contracts provided by the Windows Runtime. A canonical example is the Microsoft Edge browser that runs inside an AppContainer and thus provides better protection against malicious code running within its boundaries. Additionally, third-party developers can leverage AppContainers to isolate their own non–Windows Apps applications in similar ways. The AppContainer model forces a significant shift in traditional programming paradigms, moving from the traditional multithreaded single-process application implementation to a multi-process one.
@@ -781,21 +563,17 @@ Security pervades the interface of the Windows API. The Windows subsystem implem
 
 For a comprehensive description of Windows security, see Chapter 7.
 
-## Registry
+### Registry
 
-If you've worked with Windows operating systems, you've probably heard about or looked at the registry. You can't talk much about Windows internals without referring to the registry because it's the system database that contains the information required to boot and configure the system, systemwide software settings that control the operation of Windows, the security database, and per-user
-
-configuration settings such as which screen saver to use. In addition, the registry provides a window into in-memory volatile data, such as the current hardware state of the system (what device drivers are loaded, the resources they are using, and so on) as well as the Windows performance counters. The performance counters, which aren't actually in the registry, can be accessed through the registry functions (although there is a newer, better API for accessing performance counters). See Chapter 9 in Part 2 for more on how performance counter information is accessed from the registry.
+If you've worked with Windows operating systems, you've probably heard about or looked at the registry. You can't talk much about Windows internals without referring to the registry because it's the system database that contains the information required to boot and configure the system, systemwide software settings that control the operation of Windows, the security database, and per-user configuration settings such as which screen saver to use. In addition, the registry provides a window into in-memory volatile data, such as the current hardware state of the system (what device drivers are loaded, the resources they are using, and so on) as well as the Windows performance counters. The performance counters, which aren't actually in the registry, can be accessed through the registry functions (although there is a newer, better API for accessing performance counters). See Chapter 9 in Part 2 for more on how performance counter information is accessed from the registry.
 
 Although many Windows users and administrators will never need to look directly into the registry (because you can view or change most configuration settings with standard administrative utilities), it is still a useful source of Windows internals information because it contains many settings that affect system performance and behavior. You'll find references to individual registry keys throughout this book as they pertain to the component being described. Most registry keys referred to in this book are under the system-wide configuration hive, HKEY\_LOCAL\_MACHINE, which we'll abbreviate throughout as HKLM.
 
-![](images/page_49_image_2.webp)
-
-**Caution** If you decide to directly change registry settings, you must exercise extreme caution. Any changes might adversely affect system performance or, worse, cause the system to fail to boot successfully.
+> **Caution** If you decide to directly change registry settings, you must exercise extreme caution. Any changes might adversely affect system performance or, worse, cause the system to fail to boot successfully.
 
 For further information on the registry and its internal structure, see Chapter 9 in Part 2.
 
-## Unicode
+### Unicode
 
 Windows differs from most other operating systems in that most internal text strings are stored and processed as 16-bit-wide Unicode characters (technically UTF-16LE; when Unicode is mentioned in this book it refers to UTF-16LE unless otherwise stated). Unicode is an international character set standard that defines unique values for most of the world's known character sets, and provides 8, 16, and even 32-bit encodings for each character.
 
@@ -803,26 +581,25 @@ Because many applications deal with 8-bit (single-byte) ANSI character strings, 
 
 Regardless of language, all versions of Windows contain the same functions. Instead of having separate language versions, Windows has a single worldwide binary so that a single installation can support multiple languages (through the addition of various language packs). Applications can also take advantage of Windows functions that allow single worldwide application binaries that can support multiple languages.
 
-**Note** The old Windows 9x operating systems did not support Unicode natively. This was yet another reason for the creation of two functions for ANSI and Unicode. For example, the Windows API function CreateFile is not a function at all; instead, it's a macro that expands to one of two functions: CreateFileA (ANSI) or CreateFileW (Unicode, where W stands for wide). The expansion is based on a compilation constant named UNICODE. It's defined by default in Visual Studio C++ projects because it's more beneficial to work with the Unicode functions. However, the explicit function name can be used in lieu of the appropriate macro. The following experiment shows these pairs of functions.
+> **Note** The old Windows 9x operating systems did not support Unicode natively. This was yet another reason for the creation of two functions for ANSI and Unicode. For example, the Windows API function CreateFile is not a function at all; instead, it's a macro that expands to one of two functions: CreateFileA (ANSI) or CreateFileW (Unicode, where W stands for wide). The expansion is based on a compilation constant named UNICODE. It's defined by default in Visual Studio C++ projects because it's more beneficial to work with the Unicode functions. However, the explicit function name can be used in lieu of the appropriate macro. The following experiment shows these pairs of functions.
 
 ## EXPERIMENT: Viewing exported functions
 
 In this experiment, you'll use the Dependency Walker tool to view exported functions from a Windows subsystem DLL.
 
-Download Dependency Walker from [http://www.dependencywalker.com](http://www.dependencywalker.com). If you have a 32-bit system, download the 32-bit version of Download Dependency. Or, if you have a 64-bit system, download the 64-bit version. Then extract the downloaded ZIP file to a folder of your choice.
-**2.** Run the tool (depends.exe). Then open the **File** menu and choose **Open**, navigate to the C:\Windows\System32 folder (assuming Windows is installed on your C drive), locate the kernel32.dll file and click **Open**.
-**3.** Dependency Walker may show a warning message box. Disregard it and dismiss the message box.
-**4.** You'll see several views with vertical and horizontal splitter bars. Make sure the item selected in the top-left tree view is kernel32.dll.
-**5.** Look at the second view from the top on the right side. This view lists the exported functions available in kernel32.dll. Click the **Function** list header to sort by name. Then locate the function CreateFileA. You'll find CreateFileW not much farther down, as shown here:
+1. Download Dependency Walker from [http://www.dependencywalker.com](http://www.dependencywalker.com). If you have a 32-bit system, download the 32-bit version of Download Dependency. Or, if you have a 64-bit system, download the 64-bit version. Then extract the downloaded ZIP file to a folder of your choice.
+2. Run the tool (depends.exe). Then open the **File** menu and choose **Open**, navigate to the C:\Windows\System32 folder (assuming Windows is installed on your C drive), locate the kernel32.dll file and click **Open**.
+3. Dependency Walker may show a warning message box. Disregard it and dismiss the message box.
+4. You'll see several views with vertical and horizontal splitter bars. Make sure the item selected in the top-left tree view is kernel32.dll.
+5. Look at the second view from the top on the right side. This view lists the exported functions available in kernel32.dll. Click the **Function** list header to sort by name. Then locate the function CreateFileA. You'll find CreateFileW not much farther down, as shown here:
 
-<table><tr><td>PI</td><td>Ordinal ^</td><td>Hint</td><td>Function</td><td>Entry Point</td></tr><tr><td colspan="5"></td></tr><tr><td>E</td><td>Ordinal</td><td>Hint</td><td>Function ^</td><td>Entry Point</td></tr><tr><td>C</td><td>182 (0x00B6)</td><td>181 (0x00B5)</td><td>CreateFiber</td><td>0x0002DEF0</td></tr><tr><td>C</td><td>183 (0x00B7)</td><td>182 (0x00B6)</td><td>CreateFiberEx</td><td>0x0002DF00</td></tr><tr><td>C</td><td>184 (0x00B8)</td><td>183 (0x00B7)</td><td>CreateFile2</td><td>0x0002D890</td></tr><tr><td>C</td><td>185 (0x00B9)</td><td>184 (0x00B8)</td><td>CreateFileA</td><td>0x0002D8A0</td></tr><tr><td>C</td><td>186 (0x00BA)</td><td>185 (0x00B9)</td><td>CreateFileMappingA</td><td>0x00021810</td></tr><tr><td>C</td><td>187 (0x00BB)</td><td>186 (0x00BA)</td><td>CreateFileMappingFromApp</td><td>api-ms-win-core-memory-ll-1-1.Create</td></tr><tr><td>C</td><td>188 (0x00BC)</td><td>187 (0x00BB)</td><td>CreateFileMappingNumaA</td><td>0x00040C70</td></tr><tr><td>C</td><td>189 (0x00BD)</td><td>188 (0x00BC)</td><td>CreateFileMappingNumaW</td><td>0x00045980</td></tr><tr><td>C</td><td>190 (0x00BE)</td><td>189 (0x00BD)</td><td>CreateFileMappingW</td><td>0x00023AF0</td></tr><tr><td>C</td><td>191 (0x00BF)</td><td>190 (0x00BE)</td><td>CreateFileTransactedA</td><td>0x00042020</td></tr><tr><td>C</td><td>192 (0x00C0)</td><td>191 (0x00BF)</td><td>CreateFileTransactedW</td><td>0x0002C640</td></tr><tr><td>C</td><td>193 (0x00C1)</td><td>192 (0x00C0)</td><td>CreateFileW</td><td>0x0002D8B0</td></tr><tr><td>C</td><td>194 (0x00C2)</td><td>193 (0x00C1)</td><td>CreateHardLinkA</td><td>0x00045990</td></tr></table>
+> IMAGE FILE LOST
+> 图片缺失
 
-**6.** As you can see, most functions that have at least one string type argument are in fact pairs of functions. In the preceding graphic, the following are visible: CreateFileMappingA/W, CreateFileTransactedA/W, and CreateFileMappingNumaA/W.
-**7.** You can scroll the list to locate others. You can also open other system files, such as user32.dll and advapi32.dll.
+6. As you can see, most functions that have at least one string type argument are in fact pairs of functions. In the preceding graphic, the following are visible: CreateFileMappingA/W, CreateFileTransactedA/W, and CreateFileMappingNumaA/W.
+7. You can scroll the list to locate others. You can also open other system files, such as user32.dll and advapi32.dll.
 
-![](images/page_51_image_3.webp)
-
-**Note** The COM-based APIs in Windows typically use Unicode strings, sometimes typed as BSTR. This is essentially a null-terminated array of Unicode characters with the length of the string in bytes stored 4 bytes before the start of the array of characters in memory. The Windows Runtime APIs use Unicode strings only, typed as HSTRING, which is an immutable array of Unicode characters.
+> **Note** The COM-based APIs in Windows typically use Unicode strings, sometimes typed as BSTR. This is essentially a null-terminated array of Unicode characters with the length of the string in bytes stored 4 bytes before the start of the array of characters in memory. The Windows Runtime APIs use Unicode strings only, typed as HSTRING, which is an immutable array of Unicode characters.
 
 For more information about Unicode, see [http://www.unicode.org](http://www.unicode.org) and the programming documentation in the MSDN Library.
 
@@ -843,13 +620,6 @@ TABLE 1-4 Tools for viewing Windows internals
 | Dependency Walker | DEPENDS | www.dependencywalker.com |
 | Global Flags | GFLAGS | Debugging tools |
 | Handle Viewer | HANDLE | Sysinternals |
-
-**Continues...**
-
-TABLE 1-4 Tools for viewing Windows internals (continued)
-
-| Tool | Image Name | Origin |
-| --- | --- | --- |
 | Kernel debuggers | WINDBG, KD | WDK, Windows SDK |
 | Object Viewer | WINOBJ | Sysinternals |
 | Performance Monitor | PERFMON.MSC | Windows built-in tool |
@@ -859,55 +629,17 @@ TABLE 1-4 Tools for viewing Windows internals (continued)
 | Task (Process) List | TLIST | Debugging tools |
 | Task Manager | TASKMGR | Windows built-in tool |
 
-## Performance Monitor and Resource Monitor
+### Performance Monitor and Resource Monitor
 
 We refer to Performance Monitor—which you can access from the Administrative Tools folder in the Control Panel or by typing **perfmon** in the Run dialog box—throughout this book. Specifically, we focus on Performance Monitor and Resource Monitor.
 
-![](images/page_52_image_4.webp)
-
-**Note** Performance Monitor has three functions: system monitoring, viewing performance counter logs, and setting alerts (by using data collector sets, which also contain performance counter logs and trace and configuration data). For simplicity, when we refer to Performance Monitor, we mean the system-monitoring function within that tool.
+> **Note** Performance Monitor has three functions: system monitoring, viewing performance counter logs, and setting alerts (by using data collector sets, which also contain performance counter logs and trace and configuration data). For simplicity, when we refer to Performance Monitor, we mean the system-monitoring function within that tool.
 
 Performance Monitor provides more information about how your system is operating than any other single utility. It includes hundreds of base and extensible counters for various objects. For each major topic described in this book, a table of the relevant Windows performance counters is included. Performance Monitor contains a brief description for each counter. To see the descriptions, select a counter in the Add Counters window and select the **Show Description** check box.
 
 Although all the low-level system monitoring we'll do in this book can be done with Performance Monitor, Windows also includes a Resource Monitor utility (accessible from the Start menu or from the Task Manager Performance tab) that shows four primary system resources: CPU, disk, network, and memory. In their basic states, these resources are displayed with the same level of information that you would find in Task Manager. However, they also provide sections that can be expanded for more information. Here's a typical view of Resource Monitor:
 
 ![](images/page_53_image_0.webp)
-
-<details>
-<summary>text_image</summary>
-
-Resource Monitor
-File Monitor Help
-Overview CPU Memory Disk Network
-CPU 8% CPU Usage 37% Maximum Frequency
-Image PID Descrip... Status Threads CPU Averag... Operating Syste... Platform
-SkypeHost.exe 4960 Micros... Suspe... 13 0 0.00 - 32 Bit
-ShellExperienceHost.exe 1928 Windo... Suspe... 27 0 0.00 - 64 Bit
-SearchUI.exe 5308 Search ... Suspe... 39 0 0.00 - 64 Bit
-SystemSettings.exe 6608 Settings Suspe... 25 0 0.00 - 64 Bit
-Calculator.exe 5380 Calcula... Suspe... 21 0 0.00 - 64 Bit
-WINWORD.EXE 6204 Micros... Runni... 46 1 2.43 - 32 Bit
-Disk 25 KB/sec Disk I/O 2% Highest Active Time
-Image PID File Read ... Write... Total ... I/O Pr... Response ...
-WINWORD.EXE 6204 C:\LogFile (NTFS Volume Log) 0 100 100 Nor... 17
-MsMpEng.exe 2640 C:\Users\Pavel\AppData\Roaming\Micr... 768 0 768 Nor... 16
-System 4 C:\LogFile (NTFS Volume Log) 0 5,642 5,642 Nor... 13
-System 4 C:\ProgramData\Microsoft\Windows...\ 0 4,274 4,274 Nor... 10
-System 4 C:\Windows\System32\LogFiles\WMI\T... 0 118 118 Nor... 1
-Network 1 Kbps Network I/O 0% Network Utilization
-Memory 6 Hard Faults/sec 40% Used Physical Memory
-Image PID Hard Faults/sec Commit (KB) Shareable... Working Set (KB) Private (KB)
-MicrosoftEdgeCP.exe 9040 0 209,220 62,128 242,892 180,764
-OneDrive.exe 6740 0 153,120 25,156 171,524 146,368
-WINWORD.EXE 6204 0 154,828 110,116 219,932 109,816
-MicrosoftEdgeCP.exe 5696 0 118,892 75,268 168,848 93,580
-dwm.exe 408 0 100,884 29,544 108,168 78,624
-SearchUI.exe 5308 0 81,576 63,716 133,900 70,184
-MsMpEng.exe 2640 4 113,904 44,820 108,992 64,172
-MicrosoftEdgeCP.exe 8356 0 54,908 49,416 92,172 42,756
-explorer.exe 5616 0 69,704 58,824 101,184 42,360
-OUTLOOK.EXE 9464 0 104,133 99,993 139,553 39,569
-</details>
 
 When expanded, the CPU tab displays information about per-process CPU usage, just like Task Manager. However, it adds a column for average CPU usage, which can give you a better idea of which processes are most active. The CPU tab also includes a separate display of services and their associated CPU usage and average. Each service-hosting process is identified by the service group it is hosting. As with Process Explorer, selecting a process (by clicking its associated check box) will display a list of named handles opened by the process, as well as a list of modules (such as DLLs) that are loaded in the process address space. The Search Handles box can also be used to search for which processes have opened a handle to a given named resource.
 
@@ -917,13 +649,13 @@ The Disk tab, on the other hand, displays per-file information for I/O in a way 
 
 The Network tab displays the active network connections, the processes that own them, and how much data is going through them. This information makes it possible to see background network activity that might be hard to detect otherwise. In addition, it shows the TCP connections that are active on the system, organized by process, with data such as the remote and local port and address and packet latency. Finally, it displays a list of listening ports by process, allowing an administrator to see which services or applications are currently waiting for connections on a given port. The protocol and firewall policy for each port and process is also shown.
 
-**Note** All Windows performance counters are accessible programmatically. For more information, search for “performance counters” in the MSDN documentation.
+> **Note** All Windows performance counters are accessible programmatically. For more information, search for “performance counters” in the MSDN documentation.
 
-## Kernel debugging
+### Kernel debugging
 
 Kernel debugging means examining internal kernel data structures and/or stepping through functions in the kernel. It is a useful way to investigate Windows internals because you can display internal system information not available through any other tools and get a clearer idea of code flows within the kernel. Before describing the various ways in which you can debug the kernel, let's examine a set of files that you'll need in order to perform any type of kernel debugging.
 
-## Symbols for kernel debugging
+#### Symbols for kernel debugging
 
 Symbol files contain the names of functions and variables and the layout and format of data structures. They are generated by the linker and used by debuggers to reference and display these names during a debug session. This information is not usually stored in the binary image because it is not needed to execute the code. This means binaries are smaller and faster. However, it also means that when debugging, you must make sure the debugger can access the symbol files associated with the images you are referencing during a debugging session.
 
@@ -931,9 +663,11 @@ To use any of the kernel-debugging tools to examine internal Windows kernel data
 
 While it is possible to download and install symbols for various versions of Windows, updated symbols for hot fixes are not always available. The easiest way to obtain the correct version of symbols for debugging is to employ the Microsoft on-demand symbol server by using a special syntax for the symbol path that you specify in the debugger. For example, the following symbol path causes the debugging tools to load required symbols from the Internet symbol server and keep a local copy in the C:\symbols folder:
 
-srv\*c:\symbols\*[http://msdl.microsoft.com/download/symbols](http://www.msdl.microsoft.com/download/symbols)
+```txt
+srv*c:\symbols*http://msdl.microsoft.com/download/symbols
+```
 
-## Debugging Tools for Windows
+#### Debugging Tools for Windows
 
 The Debugging Tools for Windows package contains advanced debugging tools, which are used in this book to explore Windows internals. The latest version is included as part of the Windows SDK. (See [https://msdn.microsoft.com/en-us/library/windows/hardware/ff551063.aspx](https://www.msdn.microsoft.com/en-us/library/windows/hardware/ff551063.aspx) for more details about the different installation types.) These tools can be used to debug user-mode processes as well as the kernel.
 
@@ -956,36 +690,9 @@ You can also open user-mode process dump files with the debugging tools. User-mo
 
 - Open a crash dump file created as a result of a Windows system crash. (See Chapter 15, “Crash dump analysis,” in Part 2 for more information on kernel crash dumps.)
 - Connect to a live, running system and examine the system state (or set breakpoints if you're debugging device driver code). This operation requires two computers: a target (the system being debugged) and a host (the system running the debugger). The target system can be connected to the host via a null modem cable, an IEEE 1394 cable, a USB 2.0/3.0 debugging cable, or the local network. The target system must be booted in debugging mode. You can configure the system to boot in debugging mode using Bcdedit.exe or Msconfig.exe. (Note that you may have to disable secure boot in the UEFI BIOS settings.) You can also connect through a named pipe—which is useful when debugging Windows 7 or earlier versions through a virtual machine product such as Hyper-V, Virtual Box, or VMWare Workstation—by exposing the guest operating system's serial port as a named pipe device. For Windows 8 and later guests, you should instead use local network debugging by exposing a host-only network using a virtual NIC in the guest operating system. This will result in 1,000x performance gain.
-
 - Windows systems also allow you to connect to the local system and examine the system state. This is called local kernel debugging. To initiate local kernel debugging with WinDbg, first make sure the system is set to debug mode (for example, by running msconfig.exe, clicking the **Boot** tab, selecting **Advanced Options**, selecting **Debug**, and restarting Windows). Launch WinDbg with admin privileges and open the **File** menu, choose **Kernel Debug**, click the **Local** tab, and then click **OK** (or use bcdedit.exe). Figure 1-6 shows a sample output screen on a 64-bit Windows 10 machine. Some kernel debugger commands do not work when used in local kernel debugging mode, such as setting breakpoints or creating a memory dump with the .dump command. However, the latter can be done with LiveKd, described later in this section.
 
 ![](images/page_56_image_2.webp)
-
-<details>
-<summary>text_image</summary>
-
-Local kernel - WinDbg:10.0.10240.9 AMD64
-File Edit View Debug Window Help
-Command
-Microsoft (R) Windows Debugger Version 10.0.10240.9 AMD64
-Copyright (c) Microsoft Corporation. All rights reserved.
-Connected to Windows 10 10586 x64 target at (Thu Feb 11 17:41:56.379 2016 (UTC + 2:00)), ptr64 TRUE
-************************** Symbol Path validation summary **************************
-Response Time (ms) Location
-Deferred srv*c:\symbols*http://msdl.microsoft.com/download/symbols
-Symbol search path is: srv*c:\symbols*http://msdl.microsoft.com/download/symbols
-Executable search path is:
-*** ERROR: Symbol file could not be found. Defaulted to export symbols for ntkrnlmp.exe -
-Windows 10 Kernel Version 10586 MP (4 procs) Free x64
-Product: WinNt, suite: TerminalServer SingleUserTS
-Built by: 10586.103.amd64fre.th2_release.160126-1819
-Machine Name:
-Kernel base = 0xffff800`c1803000 PsLoadedModuleList = 0xffff800`c1ae1cf0
-Debug session time: Thu Feb 11 17:41:56.535 2016 (UTC + 2:00)
-System Uptime: 0 days 6:30:31.302
-No .natvis files found at C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\Visualizers.
-lkd>
-</details>
 
 FIGURE 1-6 Local kernel debugging.
 
@@ -993,7 +700,7 @@ Once connected in kernel-debugging mode, you can use one of the many debugger ex
 
 ## EXPERIMENT: Displaying type information for kernel structures
 
-To display the list of kernel structures whose type information is included in the kernel symbols, type **dt nt!\_\*** in the kernel debugger. A sample partial output is shown here. (ntkrnlmp is the internal file name of the 64-bit kernel. For more details, see Chapter 2.)
+To display the list of kernel structures whose type information is included in the kernel symbols, type `dt nt!_*` in the kernel debugger. A sample partial output is shown here. (ntkrnlmp is the internal file name of the 64-bit kernel. For more details, see Chapter 2.)
 
 ```txt
 1kd> dt nt!_**
@@ -1043,9 +750,6 @@ lkd> dt nt!_KINTERRUPT
 +0x050 DispatchAddress  : Ptr64      void
 +0x058 Vector             : Uint4B
 +0x05c Irql              : UChar
-```
-
-```diff
 +0x05d SynchronizeIrql : UChar
 +0x05e FloatingSave : UChar
 +0x05f Connected : UChar
@@ -1087,11 +791,13 @@ lkd> dt nt!_KINTERRUPT -r
 
 The dt command even lets you specify the level of recursion of structures by appending a number to the -r switch. The following example means one level of recursion:
 
+```txt
 lkd> dt nt!\_KINTERRUPT -r1
+```
 
 The Debugging Tools for Windows help file explains how to set up and use kernel debuggers. For additional details on using kernel debuggers aimed primarily at device-driver writers, see the WDK documentation.
 
-## LiveKd tool
+#### LiveKd tool
 
 LiveKd is a free tool from Sysinternals that enables you to use the standard Microsoft kernel debuggers just described to examine the running system without booting the system in debugging mode. This approach might be useful when kernel-level troubleshooting is required on a machine that wasn't booted in debugging mode. Certain issues might be hard to reproduce reliably, so a reboot with the debug option enabled might not readily exhibit the error.
 
@@ -1099,11 +805,11 @@ You run LiveKd just as you would WinDbg or kd. LiveKd passes any command-line op
 
 LiveKd presents a simulated crash dump file to the debugger so you can perform any operations in LiveKd that are supported on a crash dump. Because LiveKd relies on physical memory to back the simulated dump, the kernel debugger might run into situations in which data structures are in the middle of being changed by the system and are inconsistent. Each time the debugger is launched, it starts with a fresh view of the system state. If you want to refresh the snapshot, enter the q command to quit the debugger. LiveKd will ask you whether you want to start it again. If the debugger enters a loop in printing output, press **Ctrl+C** to interrupt the output and quit. If it hangs, press **Ctrl+Break**, which will terminate the debugger process. LiveKd will then ask you whether you want to run the debugger again.
 
-## Windows Software Development Kit
+### Windows Software Development Kit
 
-The Windows Software Development Kit (SDK) is available as part of the MSDN subscription program. You can also download it for free from [https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk.](https://www.developer.microsoft.com/en-US/windows/downloads/windows-10-sdk) Visual Studio also provides the option of installing the SDK as part of VS installation. The versions contained in the Windows SDK always match the latest version of the Windows operating system, whereas the version that comes with Visual Studio might be an older version that was current when that version was released. Besides the Debugging Tools for Windows, it contains the C header files and the libraries necessary to compile and link Windows applications. From a Windows internals perspective, items of interest in the Windows SDK include the Windows API header files—for example, C:\Program Files (x86)\Windows Kits\10\Include—and the SDK tools (search for the Bin folder). Also of interest is the documentation. It's available online or can be downloaded for offline access. A few of these tools are also shipped as sample source code in both the Windows SDK and the MSDN Library.
+The Windows Software Development Kit (SDK) is available as part of the MSDN subscription program. You can also download it for free from [https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk](https://www.developer.microsoft.com/en-US/windows/downloads/windows-10-sdk). Visual Studio also provides the option of installing the SDK as part of VS installation. The versions contained in the Windows SDK always match the latest version of the Windows operating system, whereas the version that comes with Visual Studio might be an older version that was current when that version was released. Besides the Debugging Tools for Windows, it contains the C header files and the libraries necessary to compile and link Windows applications. From a Windows internals perspective, items of interest in the Windows SDK include the Windows API header files—for example, C:\Program Files (x86)\Windows Kits\10\Include—and the SDK tools (search for the Bin folder). Also of interest is the documentation. It's available online or can be downloaded for offline access. A few of these tools are also shipped as sample source code in both the Windows SDK and the MSDN Library.
 
-## Windows Driver Kit
+#### Windows Driver Kit
 
 The Windows Driver Kit (WDK) is also available through the MSDN subscription program. Just like the Windows SDK, it is available for free download. The WDK documentation is included in the MSDN Library.
 
@@ -1113,7 +819,7 @@ In addition to including the documentation, the WDK contains header files (in pa
 
 If you want to dig into the I/O system and driver model beyond what is presented in this book, read the WDK documentation—especially the Kernel-Mode Driver Architecture Design Guide and Kernel-Mode Driver Reference manuals. You might also find useful Programming the Microsoft Windows Driver Model, Second Edition by Walter Oney (Microsoft Press, 2002) and Developing Drivers with the Windows Driver Foundation by Penny Orwick and Guy Smith (Microsoft Press, 2007).
 
-## Sysinternals tools
+### Sysinternals tools
 
 Many experiments in this book use freeware tools that you can download from Sysinternals. Mark Russinovich, coauthor of this book, wrote most of these tools. The most popular tools include Process Explorer and Process Monitor. Note that many of these utilities involve the installation and execution of kernel-mode device drivers and thus require administrator, or elevated, privileges—although some of them can run with limited functionality and output on a standard, or non-elevated, user account.
 
