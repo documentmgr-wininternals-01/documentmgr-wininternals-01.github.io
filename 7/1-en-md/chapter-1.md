@@ -36,43 +36,21 @@ TABLE 1-1 Windows operating system releases
 
 The version numbers seem to have strayed from a well-defined path starting with Windows 7. Its version number was 6.1 and not 7. Because of the popularity of Windows XP, when Windows Vista bumped the version number to 6.0, some applications failed to detect the correct (OS) because developers checked major numbers greater than or equal to 5 and minor numbers greater than or equal to 1, which was not the case with Windows Vista. Having learned the lesson, Microsoft chose to leave the major version number as 6 and the minor version number as 2 (greater than 1) to minimize such incompatibilities. However, with Windows 10, the version number has been updated to 10.0.
 
-![](images/page_18_image_2.webp)
-
-**Note** Starting with Windows 8, the GetVersionEx Windows API function returns the OS version number as 6.2 (Windows 8) by default, regardless of the actual OS. (The function is also declared as deprecated.) This is done to minimize compatibility issues but also as an indicator that checking for the OS version is not the best approach in most cases. This is because some components can be installed out of band, without coinciding with an official Windows release. Still, if you need the actual OS version, you can obtain it indirectly by using the VerifyVersionInfo function or the newer version helper APIs, such as IsWindows8OrGreater, IsWindows8Point1OrGreater, IsWindows10OrGreater, IsWindowsServer, and similar. Also, OS compatibility can be indicated in the executable's manifest, which changes the results of this function. (See Chapter 8, “System mechanisms,” in Windows Internals Part 2 for details.)
+> **Note** Starting with Windows 8, the GetVersionEx Windows API function returns the OS version number as 6.2 (Windows 8) by default, regardless of the actual OS. (The function is also declared as deprecated.) This is done to minimize compatibility issues but also as an indicator that checking for the OS version is not the best approach in most cases. This is because some components can be installed out of band, without coinciding with an official Windows release. Still, if you need the actual OS version, you can obtain it indirectly by using the VerifyVersionInfo function or the newer version helper APIs, such as IsWindows8OrGreater, IsWindows8Point1OrGreater, IsWindows10OrGreater, IsWindowsServer, and similar. Also, OS compatibility can be indicated in the executable's manifest, which changes the results of this function. (See Chapter 8, “System mechanisms,” in Windows Internals Part 2 for details.)
 
 You can view the Windows version information using the ver command-line tool or graphically by running winver. Here's a screenshot of winver on Windows 10 Enterprise version 1511:
 
 ![](images/page_19_image_1.webp)
 
-<details>
-<summary>text_image</summary>
-
-About Windows
-Windows10
-Microsoft Windows
-Version 1511 (OS Build 10586.218)
-© 2015 Microsoft Corporation. All rights reserved.
-The Windows 10 Enterprise operating system and its user interface are protected by trademark and other pending or existing intellectual property rights in the United States and other countries/regions.
-
-This product is licensed under the Microsoft Software License
-Terms to:
-Microsoft Corp.
-Microsoft IT
-
-OK
-</details>
-
 The graphic also shows the Windows build number (10586.218 in this example), which could be useful for Windows Insiders (those who registered for getting earlier previews of Windows). It's also helpful for managing security updates because it shows which patch level is installed.
 
-## Windows 10 and future Windows versions
+### Windows 10 and future Windows versions
 
 With Windows 10, Microsoft declared it will update Windows at a faster cadence than before. There will not be an official “Windows 11”; instead, Windows Update (or another enterprise servicing model) will update the existing Windows 10 to a new version. At the time of writing, two such updates have occurred, in November 2015 (also known as version 1511, referring to the year and month of servicing) and July 2016 (version 1607, also known by the marketing name of Anniversary Update).
 
-![](images/page_19_image_5.webp)
+> **Note** Internally, Microsoft still builds Windows versions in waves. For example, the initial Windows 10 release was code-named Threshold 1, while the November 2015 update was called Threshold 2. The next three phases of update are called Redstone 1 (version 1607) to be followed by Redstone 2 and Redstone 3.
 
-**Note** Internally, Microsoft still builds Windows versions in waves. For example, the initial Windows 10 release was code-named Threshold 1, while the November 2015 update was called Threshold 2. The next three phases of update are called Redstone 1 (version 1607) to be followed by Redstone 2 and Redstone 3.
-
-## Windows 10 and OneCore
+### Windows 10 and OneCore
 
 Over the years, several flavors of Windows have evolved. Apart from mainstream Windows running on PCs, there is the Xbox 360 game console that runs a fork off Windows 2000. Windows Phone 7 runs a variant based on Windows CE (Microsoft's real-time OS). Maintaining and extending all these code bases is clearly difficult. Therefore, Microsoft decided to converge the kernels and base platform support binaries into one. This started with Windows 8 and Windows Phone 8 having a shared kernel (and Windows 8.1 and Windows Phone 8.1 having a converged Windows Runtime API). With Windows 10, the convergence is complete; this shared platform is known as OneCore, and it runs on PCs, phones, the Xbox One game console, the HoloLens and Internet of Things (IoT) devices such as the Raspberry Pi 2.
 
@@ -84,19 +62,15 @@ This book delves into the internals of the OneCore kernel, on whatever device it
 
 The following sections introduce the most fundamental concepts in Windows, which are essential to understanding the topics discussed in the rest of the book. Many of the concepts such as processes, threads, and virtual memory are discussed at length in subsequent chapters.
 
-## Windows API
+### Windows API
 
 The Windows application programming interface (API) is the user-mode system programming interface to the Windows OS family. Prior to the introduction of 64-bit versions of Windows, the programming interface to the 32-bit versions of the Windows OS was called the Win32 API to distinguish it from the original 16-bit Windows API, which was the programming interface to the original 16-bit versions of Windows. In this book, the term Windows API refers to both the 32-bit and 64-bit programming interfaces to Windows.
 
-![](images/page_20_image_6.webp)
+> **Note** We sometimes use the term Win32 API in lieu of Windows API. Either way, it still refers to the 32-bit and 64-bit variants.
 
-**Note** We sometimes use the term Win32 API in lieu of Windows API. Either way, it still refers to the 32-bit and 64-bit variants.
+> **Note** The Windows API is described in the Windows SDK documentation. (See the section “Windows Software Development Kit” later in this chapter.) This documentation is available free online at [https://developer.microsoft.com/en-us/windows/desktop/develop](https://www.developer.microsoft.com/en-us/windows/desktop/develop). It is also included with all subscription levels to the Microsoft Developer Network (MSDN), Microsoft's support program for developers. An excellent description of how to program the Windows base API is in the book Windows via C/C++, Fifth Edition by Jeffrey Richter and Christophe Nasarre (Microsoft Press, 2007).
 
-![](images/page_20_image_8.webp)
-
-N**ote** The Windows API is described in the Windows SDK documentation. (See the section “Windows Software Development Kit” later in this chapter.) This documentation is available free online at [https://developer.microsoft.com/en-us/windows/desktop/develop](https://www.developer.microsoft.com/en-us/windows/desktop/develop). It is also included with all subscription levels to the Microsoft Developer Network (MSDN), Microsoft's support program for developers. An excellent description of how to program the Windows base API is in the book Windows via C/C++, Fifth Edition by Jeffrey Richter and Christophe Nasarre (Microsoft Press, 2007).
-
-## Windows API flavors
+#### Windows API flavors
 
 The Windows API originally consisted of C-style functions only. Today, thousands of such functions exist for developers to use. C was the natural choice at the time of the inception of Windows because it was the lowest common denominator (that is, it could be accessed from other languages as well) and was low level enough to expose OS services. The downside was the sheer number of functions coupled with the lack of naming consistency and logical groupings (for example, C++ namespaces). One outcome of these difficulties resulted in some newer APIs using a different API mechanism: the Component Object Model (COM).
 
@@ -106,11 +80,9 @@ COM is based on two foundational principles. First, clients communicate with obj
 
 The term COM server typically refers to a Dynamic Link Library (DLL) or an executable (EXE) where the COM classes are implemented. COM has other important features related to security, cross-process marshalling, threading model, and more. A comprehensive treatment of COM is beyond the scope of this book; an excellent treatment of COM can be found in the book Essential COM by Don Box (Addison-Wesley, 1998).
 
-![](images/page_21_image_5.webp)
+> **Note** Examples of APIs accessed through COM include DirectShow, Windows Media Foundation, DirectX, DirectComposition, Windows Imaging Component (WIC), and the Background Intelligent Transfer Service (BITS).
 
-**Note** Examples of APIs accessed through COM include DirectShow, Windows Media Foundation, DirectX, DirectComposition, Windows Imaging Component (WIC), and the Background Intelligent Transfer Service (BITS).
-
-## The Windows Runtime
+#### The Windows Runtime
 
 Windows 8 introduced a new API and supporting runtime called the Windows Runtime (sometimes abbreviated WinRT, not to be confused with Windows RT, the discontinued ARM-based Windows OS version). The Windows Runtime consists of platform services aimed particularly at app developers for the so-called Windows Apps (formerly known as Metro Apps, Modern Apps, Immersive Apps, and Windows Store Apps). Windows Apps may target multiple device form factors, from small IoT devices to phones, tablets, laptops, desktops, and even devices such as the Xbox One and Microsoft HoloLens.
 
@@ -122,11 +94,9 @@ The relationship between the various APIs and applications is not straightforwar
 
 Applications written in C++, C# (or other .NET languages), and JavaScript can consume WinRT APIs easily thanks to language projections developed for these platforms. For C++, Microsoft created a non-standard extension known as C++/CX that makes it simpler to consume WinRT types. The normal COM interop layer for .NET (with some supporting run-time extensions) allows any .NET language to consume WinRT APIs naturally and simply just as if it were pure .NET. For JavaScript developers, an extension called WinJS was developed for accessing WinRT, although JavaScript developers must still use HTML to build their app's user interface.
 
-![](images/page_22_image_4.webp)
+> **Note** Even though HTML can be used in Windows Apps, it's still a local client app and not a web application retrieved from a web server.
 
-**Note** Even though HTML can be used in Windows Apps, it's still a local client app and not a web application retrieved from a web server.
-
-## The .NET Framework
+#### The .NET Framework
 
 The .NET Framework is part of Windows. Table 1-2 shows the .NET Framework version installed as part of a given Windows version. However, a later version of the .NET Framework can be installed on older OS versions.
 
@@ -142,48 +112,35 @@ TABLE 1-2 Default .NET Framework installations on Windows
 
 The .NET Framework consists of two major components:
 
-■ **The Common Language Runtime (CLR)** This is the run-time engine for .NET and includes a Just In Time (JIT) compiler that translates Common Intermediate Language (CIL) instructions to the underlying hardware CPU machine language, a garbage collector, type verification, code access security, and more. It's implemented as a COM in-process server (DLL) and uses various facilities provided by the Windows API.
-■ **The .NET Framework Class Library (FCL)** This is a large collection of types that implement functionality typically needed by client and server applications, such as user interface services, networking, database access, and much more.
+- **The Common Language Runtime (CLR)** This is the run-time engine for .NET and includes a Just In Time (JIT) compiler that translates Common Intermediate Language (CIL) instructions to the underlying hardware CPU machine language, a garbage collector, type verification, code access security, and more. It's implemented as a COM in-process server (DLL) and uses various facilities provided by the Windows API.
+- **The .NET Framework Class Library (FCL)** This is a large collection of types that implement functionality typically needed by client and server applications, such as user interface services, networking, database access, and much more.
 
 By offering these features and others, including new high-level programming languages (C#, Visual Basic, F#) and supporting tools, the .NET Framework improves developer productivity and increases safety and reliability within applications that target it. Figure 1-1 shows the relationship between the.NET Framework and the OS.
 
 ![](images/page_23_image_5.webp)
 
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph TD
-  A["User Mode\n(Managed Code)"] --> B[".FCL (.NET Assemblies) (DLLs)"]
-  B --> C["User Mode\n(Native Code)"]
-  C --> D["Windows API DLLs"]
-  E["Kernel Mode"] --> F["Windows Kernel"]
-```
-</details>
-
 FIGURE 1-1 This diagram shows the relationship between .NET and the Windows OS.
 
-## Services, functions, and routines
+### Services, functions, and routines
 
 Several terms in the Windows user and programming documentation have different meanings in different contexts. For example, the word service can refer to a callable routine in the OS, a device driver, or a server process. The following list describes what certain terms mean in this book:
 
-■ **Windows API functions** These are documented, callable subroutines in the Windows API. Examples include CreateProcess, CreateFile, and GetMessage.
-■ **Native system services (or system calls)** These are the undocumented, underlying services in the OS that are callable from user mode. For example, NtCreateUserProcess is the internal system service the Windows CreateProcess function calls to create a new process.
-■ **Kernel support functions (or routines)** These are the subroutines inside the Windows OS that can be called only from kernel mode (defined later in this chapter). For example, ExAllocatePoolWithTag is the routine that device drivers call to allocate memory from the Windows system heaps (called pools).
+- **Windows API functions** These are documented, callable subroutines in the Windows API. Examples include CreateProcess, CreateFile, and GetMessage.
+- **Native system services (or system calls)** These are the undocumented, underlying services in the OS that are callable from user mode. For example, NtCreateUserProcess is the internal system service the Windows CreateProcess function calls to create a new process.
+- **Kernel support functions (or routines)** These are the subroutines inside the Windows OS that can be called only from kernel mode (defined later in this chapter). For example, ExAllocatePoolWithTag is the routine that device drivers call to allocate memory from the Windows system heaps (called pools).
+- **Windows services** These are processes started by the Windows service control manager. For example, the Task Scheduler service runs in a user-mode process that supports the schtasks command (which is similar to the UNIX commands at and cron). (Note that although the registry defines Windows device drivers as “services,” they are not referred to as such in this book.)
+- **Dynamic link libraries (DLLs)** These are callable subroutines linked together as a binary file that can be dynamically loaded by applications that use the subroutines. Examples include Msvcrt.dll (the C run-time library) and Kernel32.dll (one of the Windows API subsystem libraries). Windows user-mode components and applications use DLLs extensively. The advantage DLLs provide over static libraries is that applications can share DLLs, and Windows ensures that there is only one in-memory copy of a DLL's code among the applications that are referencing it. Note that library .NET assemblies are compiled as DLLs but without any unmanaged exported subroutines. Instead, the CLR parses compiled metadata to access the corresponding types and members.
 
-■ **Windows services** These are processes started by the Windows service control manager. For example, the Task Scheduler service runs in a user-mode process that supports the schtasks command (which is similar to the UNIX commands at and cron). (Note that although the registry defines Windows device drivers as “services,” they are not referred to as such in this book.)
-■ **Dynamic link libraries (DLLs)** These are callable subroutines linked together as a binary file that can be dynamically loaded by applications that use the subroutines. Examples include Msvcrt.dll (the C run-time library) and Kernel32.dll (one of the Windows API subsystem libraries). Windows user-mode components and applications use DLLs extensively. The advantage DLLs provide over static libraries is that applications can share DLLs, and Windows ensures that there is only one in-memory copy of a DLL's code among the applications that are referencing it. Note that library .NET assemblies are compiled as DLLs but without any unmanaged exported subroutines. Instead, the CLR parses compiled metadata to access the corresponding types and members.
-
-## Processes
+### Processes
 
 Although programs and processes appear similar on the surface, they are fundamentally different. A program is a static sequence of instructions, whereas a process is a container for a set of resources used when executing the instance of the program. At the highest level of abstraction, a Windows process comprises the following:
 
-**A private virtual address space** This is a set of virtual memory addresses that the process can use.
-■ **An executable program** This defines initial code and data and is mapped into the process's virtual address space.
-■ **A list of open handles** These map to various system resources such as semaphores, synchronization objects, and files that are accessible to all threads in the process.
-■ **A security context** This is an access token that identifies the user, security groups, privileges, attributes, claims, capabilities, User Account Control (UAC) virtualization state, session, and limited user account state associated with the process, as well as the AppContainer identifier and its related sandboxing information.
-■ **A process ID** This is a unique identifier, which is internally part of an identifier called a client ID.
-■ **At least one thread of execution** Although an “empty” process is possible, it is (mostly) not useful.
+- **A private virtual address space** This is a set of virtual memory addresses that the process can use.
+- **An executable program** This defines initial code and data and is mapped into the process's virtual address space.
+- **A list of open handles** These map to various system resources such as semaphores, synchronization objects, and files that are accessible to all threads in the process.
+- **A security context** This is an access token that identifies the user, security groups, privileges, attributes, claims, capabilities, User Account Control (UAC) virtualization state, session, and limited user account state associated with the process, as well as the AppContainer identifier and its related sandboxing information.
+- **A process ID** This is a unique identifier, which is internally part of an identifier called a client ID.
+- **At least one thread of execution** Although an “empty” process is possible, it is (mostly) not useful.
 
 A number of tools for viewing (and modifying) processes and process information are available. The following experiments illustrate the various views of process information you can obtain with some of these tools. While many of these tools are included within Windows itself, and within the Debugging Tools for Windows and the Windows SDK, others are stand-alone tools from Sysinternals. Many of these tools show overlapping subsets of the core process and thread information, sometimes identified by different names.
 
@@ -193,97 +150,26 @@ Probably the most widely used tool to examine process activity is Task Manager. 
 
 The built-in Windows Task Manager provides a quick list of the processes on the system. You can start Task Manager in one of four ways:
 
-■ Press **Ctrl+Shift+Esc**.
-■ Right-click the taskbar and click **Start Task Manager**.
-■ Press **Ctrl+Alt+Delete** and click the **Start Task Manager** button.
-■ Start the executable Taskmgr.exe.
+- Press **Ctrl+Shift+Esc**.
+- Right-click the taskbar and click **Start Task Manager**.
+- Press **Ctrl+Alt+Delete** and click the **Start Task Manager** button.
+- Start the executable Taskmgr.exe.
 
 The first time Task Manager shows up, it's in “less details” mode, where only processes that have a visible top-level window are shown, as in the following screenshot:
 
 ![](images/page_25_image_9.webp)
 
-<details>
-<summary>text_image</summary>
-
-Task Manager
-Microsoft Edge
-Microsoft Outlook (32 bit)
-Microsoft Word (32 bit)
-Paint
-Windows GUI symbolic debugger
-More details
-End task
-</details>
-
 There's little you can do from this window, so click the **More Details** expander button to show Task Manager's full view. The Processes tab should be selected by default:
 
 ![](images/page_25_image_11.webp)
-
-<details>
-<summary>text_image</summary>
-
-Task Manager
-File Options View
-Processes Performance App history Startup Users Details Services
-Name 2% CPU 36% Memory 0% Disk 0%
-Apps (7)
-Microsoft Edge 0% 12.1 MB 0 MB/s 0 Mbps
-Microsoft Outlook (32 bit) 0% 35.4 MB 0.1 MB/s 0 Mbps
-Microsoft Word (32 bit) 1.4% 96.5 MB 0 MB/s 0 Mbps
-Paint 0% 10.1 MB 0 MB/s 0 Mbps
-Task Manager 0.3% 10.3 MB 0 MB/s 0 Mbps
-Windows Explorer (7) 0% 39.1 MB 0 MB/s 0 Mbps
-Windows GUI symbolic debugger 0% 12.4 MB 0 MB/s 0 Mbps
-Background processes (49)
-Application Frame Host 0% 6.3 MB 0 MB/s 0 Mbps
-Bonjour Service 0% 1.0 MB 0 MB/s 0 Mbps
-Browser_Broker 0% 2.3 MB 0 MB/s 0 Mbps
-Calculator 0% 0.3 MB 0 MB/s 0 Mbps
-Fewer details End task
-</details>
 
 The Processes tab shows the list of processes, with four columns: CPU, Memory, Disk, and Network. You can show more columns by right-clicking the header. Available columns are Process (Image) Name, Process ID, Type, Status, Publisher, and Command Line. Some processes can be further expanded, showing top-level visible windows created by the process.
 
 To get even more process details, click the **Details** tab. Or, right-click a process and choose **Go to Details** to switch to the Details tab and select that specific process.
 
-![](images/page_26_image_1.webp)
-
-**Note** The Windows 7 Task Manager's Processes tab is roughly equivalent to Windows 8+ Task Manager's Details tab. The Windows 7 Task Manager's Applications tab shows top-level visible Windows and not processes per se. This information is now contained in the Processes tab of the new Windows 8+ Task Manager.
+> **Note** The Windows 7 Task Manager's Processes tab is roughly equivalent to Windows 8+ Task Manager's Details tab. The Windows 7 Task Manager's Applications tab shows top-level visible Windows and not processes per se. This information is now contained in the Processes tab of the new Windows 8+ Task Manager.
 
 ![](images/page_26_image_3.webp)
-
-<details>
-<summary>text_image</summary>
-
-Task Manager
-File Options View
-Processes Performance App history Startup Users Details Services
-Name PID Status User name CPU Memory (p... Description
-ApplicationFrameHo... 1100 Running Administr... 00 3,000 K Application ...
-audiodg.exe 840 Running LOCAL SE... 00 3,696 K Windows A...
-csrss.exe 404 Running SYSTEM 00 512 K Client Serve...
-csrss.exe 492 Running SYSTEM 00 244 K Client Serve...
-csrss.exe 2404 Running SYSTEM 00 472 K Client Serve...
-dwm.exe 904 Running DWM-1 00 1,644 K Desktop Wi...
-dwm.exe 2680 Running DWM-2 00 18,936 K Desktop Wi...
-explorer.exe 1320 Running Administr... 00 24,352 K Windows Ex...
-LogonUI.exe 896 Running SYSTEM 00 4,748 K Windows Lo...
-lsass.exe 612 Running SYSTEM 00 3,744 K Local Securi...
-MBAMAgent.exe 1944 Running SYSTEM 00 712 K MBAMAgent
-MpCmdRun.exe 1356 Running NETWORK... 00 1,328 K Microsoft M...
-MsMpEng.exe 2100 Running SYSTEM 00 48,800 K Antimalwar...
-MSOIDSCVCEXE 2020 Running SYSTEM 00 1,360 K Microsoft® ...
-MSOIDSVCMEXE 2520 Running SYSTEM 00 264 K Microsoft® ...
-mspaint.exe 5464 Running Administr... 00 22,276 K Paint
-NisSrv.exe 3028 Running LOCAL SE... 00 92 K Microsoft N...
-OfficeClickToRun.exe 1712 Running SYSTEM 00 14,444 K Microsoft O...
-OneDrive.exe 4224 Running Administr... 00 1,756 K Microsoft O...
-rdpcclip.exe 352 Running Administr... 00 1,312 K RDP Clipbo...
-RuntimeBroker.exe 4016 Running Administr... 00 6,436 K Runtime Br...
-SearchFilterHost.exe 5064 Running SYSTEM 00 1,124 K Microsoft W...
-SearchIndexer.exe 3780 Running SYSTEM 00 9,820 K Microsoft W
-Fewer details End task
-</details>
 
 The Details tab shows processes as well, but does so in a more compact manner. It does not show windows created by processes, and provides more diverse information columns.
 
@@ -291,34 +177,15 @@ Notice that processes are identified by the name of the image of which they are 
 
 ![](images/page_26_image_6.webp)
 
-<details>
-<summary>text_image</summary>
-
-Select columns
-Select the columns that will appear in the table.
-Package name
-PID
-Status
-User name
-Session ID
-CPU
-CPU time
-Cycle
-Working set (memory)
-Peak working set (memory)
-Working set delta (memory)
-OK	Cancel
-</details>
-
 Some key columns are as follows:
 
-**Threads** The Threads column shows the number of threads in each process. This number should normally be at least one, as there's no direct way of creating a process with no threads (and such a process is pretty useless anyway). If a process shows zero threads, it usually means the process can't be deleted for some reason—probably because of some buggy driver code.
-**Handles** The Handles column shows the number of handles to kernel objects opened by threads running within the process. (This is described later in this chapter and in detail in Chapter 8 in Part 2.)
-■ **Status** The Status column is a little bit tricky. For processes that don't have any user interface, Running should be the normal case, although the threads may all be waiting for something, such as a kernel object being signaled or some I/O operation to complete. The other option for such processes is Suspended, and this happens if all the threads in the process are in a suspended state. This is unlikely to occur by the process itself, but can be achieved programmatically by calling the undocumented NtSuspendProcess native API on the process, typically through a tool (for example, Process Explorer, described later, has such an option). For processes that create a user interface, the Running status value means that the UI is responsive. In other words, the thread that created the window(s) is waiting for UI input (technically, the message queue associated with the thread). The Suspended state is possible just like in the non-UI case, but for Windows Apps (those hosting the Windows Runtime), Suspended normally occurs when the app loses its foreground status by being minimized by the user. Such processes are suspended after 5 seconds so that they don't consume any CPU or networking resources, thus allowing the new foreground app to get all machine resources. This is especially important for battery-powered devices, such as tablets and phones. This and other related mechanisms are described more fully in Chapter 9 in Part 2. The third possible value for Status is Not Responding. This can happen if a thread within the process that created the user interface has not checked its message queue for UI-related activity for at least 5 seconds. The process (actually the thread that owns the window) may be busy doing some CPU-intensive work or waiting on something else entirely (such as an I/O operation to complete). Either way, the UI freezes up, and Windows indicates that by fading the window(s) in question and appending “(Not Responding)” to its title.
+- **Threads** The Threads column shows the number of threads in each process. This number should normally be at least one, as there's no direct way of creating a process with no threads (and such a process is pretty useless anyway). If a process shows zero threads, it usually means the process can't be deleted for some reason—probably because of some buggy driver code.
+- **Handles** The Handles column shows the number of handles to kernel objects opened by threads running within the process. (This is described later in this chapter and in detail in Chapter 8 in Part 2.)
+- **Status** The Status column is a little bit tricky. For processes that don't have any user interface, Running should be the normal case, although the threads may all be waiting for something, such as a kernel object being signaled or some I/O operation to complete. The other option for such processes is Suspended, and this happens if all the threads in the process are in a suspended state. This is unlikely to occur by the process itself, but can be achieved programmatically by calling the undocumented NtSuspendProcess native API on the process, typically through a tool (for example, Process Explorer, described later, has such an option). For processes that create a user interface, the Running status value means that the UI is responsive. In other words, the thread that created the window(s) is waiting for UI input (technically, the message queue associated with the thread). The Suspended state is possible just like in the non-UI case, but for Windows Apps (those hosting the Windows Runtime), Suspended normally occurs when the app loses its foreground status by being minimized by the user. Such processes are suspended after 5 seconds so that they don't consume any CPU or networking resources, thus allowing the new foreground app to get all machine resources. This is especially important for battery-powered devices, such as tablets and phones. This and other related mechanisms are described more fully in Chapter 9 in Part 2. The third possible value for Status is Not Responding. This can happen if a thread within the process that created the user interface has not checked its message queue for UI-related activity for at least 5 seconds. The process (actually the thread that owns the window) may be busy doing some CPU-intensive work or waiting on something else entirely (such as an I/O operation to complete). Either way, the UI freezes up, and Windows indicates that by fading the window(s) in question and appending “(Not Responding)” to its title.
 
 Each process also points to its parent or creator process (which may be, but is not always, its creator process). If the parent no longer exists, this information is not updated. Therefore, it is possible for a process to refer to a nonexistent parent. This is not a problem, because nothing relies on this information being kept current. In the case of the Process Explorer tool, the start time of the parent process is taken into account to avoid attaching a child process based on a reused process ID. The following experiment illustrates this behavior.
 
-**Note** Why would a parent process not be the same as its creator? In certain cases, some processes that appear to be created by a certain user application might involve the help of a broker, or helper, process, which is responsible for calling the process creation API. In such cases, it would be confusing (and sometimes incorrect, if handle or address space inheritance is needed) to display the broker process as the creator, and a “re-parenting” is done. You'll learn about one such example in Chapter 7, “Security.”
+> **Note** Why would a parent process not be the same as its creator? In certain cases, some processes that appear to be created by a certain user application might involve the help of a broker, or helper, process, which is responsible for calling the process creation API. In such cases, it would be confusing (and sometimes incorrect, if handle or address space inheritance is needed) to display the broker process as the creator, and a “re-parenting” is done. You'll learn about one such example in Chapter 7, “Security.”
 
 ## EXPERIMENT: Viewing the process tree
 
@@ -359,29 +226,26 @@ wininit.exe (524)
     svchost.exe (1936)
     OfficeClickToRun.exe (1324)
     MSOIDSVC.EXE (1256)
-```
-
-```batch
-MSOIDSVCM.EXE (2264)
-MBAMAgent.exe (2072)
-MsMpEng.exe (2116)
-SearchIndexer.exe (1000)
-  SearchProtocolHost.exe (824)
-svchost.exe (3328)
-svchost.exe (3428)
-svchost.exe (4400)
-svchost.exe (4360)
-svchost.exe (3720)
-TrustedInstaller.exe (6052)
-lsass.exe (664)
+      MSOIDSVCM.EXE (2264)
+    MBAMAgent.exe (2072)
+    MsMpEng.exe (2116)
+    SearchIndexer.exe (1000)
+      SearchProtocolHost.exe (824)
+    svchost.exe (3328)
+    svchost.exe (3428)
+    svchost.exe (4400)
+    svchost.exe (4360)
+    svchost.exe (3720)
+    TrustedInstaller.exe (6052)
+  lsass.exe (664)
 csrss.exe (536)
 winlogon.exe (600)
-dwm.exe (1100) DWM Notification Window
+  dwm.exe (1100) DWM Notification Window
 explorer.exe (3148) Program Manager
-OneDrive.exe (4448)
-cmd.exe (5992) C:\windows\system32\cmd.exe - tlist /t
-conhost.exe (3120) CicMarshalWnd
-tlist.exe (5888)
+  OneDrive.exe (4448)
+  cmd.exe (5992) C:\windows\system32\cmd.exe - tlist /t
+    conhost.exe (3120) CicMarshalWnd
+    tlist.exe (5888)
 SystemSettingsAdminFlows.exe (4608)
 ```
 
@@ -391,66 +255,40 @@ The number in parentheses is the process ID, and the text that follows some proc
 
 To prove that Windows doesn't keep track of more than just the parent process ID, follow these steps:
 
-**1.** Press **WinKey+R**, type **cmd**, and press **Enter** to open a Command Prompt window.
-**2.** Type **title Parent** to change the title of the window to Parent.
-**3.** Type **start cmd** to open a second Command Prompt window.
-**4.** Type **title Child** in the second Command Prompt window.
-**5.** Type **mspaint** in the second Command Prompt window to start Microsoft Paint.
-**6.** Go back to the second Command Prompt window and type **exit**. Notice that Paint remains.
-**7.** Press **Ctrl+Shift+Esc** to open Task Manager.
-**8.** If Task Manager is in “less details” mode, click **More Details**.
-**9.** Click the **Processes** tab.
-
-**10.** Find the Windows Command Processor app and expand its node. You should see the title Parent, as in the following screenshot:
+1. Press **WinKey+R**, type **cmd**, and press **Enter** to open a Command Prompt window.
+2. Type **title Parent** to change the title of the window to Parent.
+3. Type **start cmd** to open a second Command Prompt window.
+4. Type **title Child** in the second Command Prompt window.
+5. Type **mspaint** in the second Command Prompt window to start Microsoft Paint.
+6. Go back to the second Command Prompt window and type **exit**. Notice that Paint remains.
+7. Press **Ctrl+Shift+Esc** to open Task Manager.
+8. If Task Manager is in “less details” mode, click **More Details**.
+9. Click the **Processes** tab.
+10. Find the Windows Command Processor app and expand its node. You should see the title Parent, as in the following screenshot:
 
 ![](images/page_30_image_1.webp)
 
-<details>
-<summary>text_image</summary>
-
-Task Manager
-File Options View
-Processes Performance App history Startup Users Details Services
-Name 6% 32% 2% 0%
-CPU Memory Disk Network
-Microsoft Edge 0% 22.3 MB 0 MB/s 0 Mbps
-Microsoft Outlook (32 bit) 0% 153.6 MB 0.1 MB/s 0 Mbps
-Microsoft Word (32 bit) 0.1% 100.2 MB 0 MB/s 0 Mbps
-Paint 0% 9.5 MB 0 MB/s 0 Mbps
-Settings 0% 15.2 MB 0 MB/s 0 Mbps
-Skype (32 bit) 0% 91.5 MB 0 MB/s 0 Mbps
-Task Manager 0.2% 14.8 MB 0 MB/s 0 Mbps
-Windows Command Processor 0% 0.4 MB 0 MB/s 0 Mbps
-Parent
-Windows Explorer (3) 0.1% 523.7 MB 0 MB/s 0 Mbps
-Background processes (123)
-64-bit Synaptics Pointing Enhan... 0% 0.8 MB 0 MB/s 0 Mbps
-Adobe® Flash® Player Utility 0% 2.4 MB 0 MB/s 0 Mbps
-Alarms & Clock 0% 0.5 MB 0 MB/s 0 Mbps
-Fewer details End task
-</details>
-
-**11.** Right-click the **Windows Command Processor** entry and select **Go to details**.
-**12.** Right-click this **cmd.exe** process and select **End Process Tree**.
-**13.** Click **End Process Tree** in the Task Manager confirmation dialog box.
+11. Right-click the **Windows Command Processor** entry and select **Go to details**.
+12. Right-click this **cmd.exe** process and select **End Process Tree**.
+13. Click **End Process Tree** in the Task Manager confirmation dialog box.
 
 The first Command Prompt window will disappear, but you should still see the Paint window because it was the grandchild of the command prompt process you terminated. Because the intermediate process (the parent of Paint) was terminated, there was no link between the parent and the grandchild.
 
 Process Explorer, from Sysinternals, shows more details about processes and threads than any other available tool, which is why you will see it used in a number of experiments throughout the book. Following are some of the unique things that Process Explorer shows or enables:
 
-■ A process security token, such as lists of groups and privileges and the virtualization state
-■ Highlighting to show changes in the process, thread, DLLs, and handles list
-■ A list of services inside service-hosting processes, including the display name and description
+- A process security token, such as lists of groups and privileges and the virtualization state
+- Highlighting to show changes in the process, thread, DLLs, and handles list
+- A list of services inside service-hosting processes, including the display name and description
 
-■ A list of additional process attributes, such as mitigation policies and their process protection level
-■ Processes that are part of a job and job details
-■ Processes hosting .NET applications and .NET-specific details, such as the list of AppDomains, loaded assemblies, and CLR performance counters
-■ Processes that host the Windows Runtime (immersive processes)
-■ The start time for processes and threads
-■ A complete list of memory-mapped files (not just DLLs)
-■ The ability to suspend a process or a thread
-■ The ability to kill an individual thread
-■ Easy identification of which processes were consuming the most CPU over a period of time
+- A list of additional process attributes, such as mitigation policies and their process protection level
+- Processes that are part of a job and job details
+- Processes hosting .NET applications and .NET-specific details, such as the list of AppDomains, loaded assemblies, and CLR performance counters
+- Processes that host the Windows Runtime (immersive processes)
+- The start time for processes and threads
+- A complete list of memory-mapped files (not just DLLs)
+- The ability to suspend a process or a thread
+- The ability to kill an individual thread
+- Easy identification of which processes were consuming the most CPU over a period of time
 
 ![](images/page_31_image_10.webp)
 
@@ -458,14 +296,14 @@ Process Explorer, from Sysinternals, shows more details about processes and thre
 
 Process Explorer also provides easy access to information in one place, such as the following:
 
-■ A process tree, with the ability to collapse parts of the tree
-■ Open handles in a process, including unnamed handles
-■ A list of DLLs (and memory-mapped files) in a process
-■ Thread activity within a process
-■ User-mode and kernel-mode thread stacks, including the mapping of addresses to names using the Dbghelp.dll that comes with the Debugging Tools for Windows
+- A process tree, with the ability to collapse parts of the tree
+- Open handles in a process, including unnamed handles
+- A list of DLLs (and memory-mapped files) in a process
+- Thread activity within a process
+- User-mode and kernel-mode thread stacks, including the mapping of addresses to names using the Dbghelp.dll that comes with the Debugging Tools for Windows
 • More accurate CPU percentage using the thread cycle count—an even better representation of precise CPU activity, as explained in Chapter 4, “Threads.”
 • Integrity level
-■ Memory manager details such as peak commit charge and kernel memory paged and non-paged pool limits (other tools show only current size)
+- Memory manager details such as peak commit charge and kernel memory paged and non-paged pool limits (other tools show only current size)
 
 An introductory experiment using Process Explorer follows.
 
@@ -498,9 +336,9 @@ In the preceding example, the on-demand symbol server is used to access symbols 
 
 When Process Explorer starts, it shows the process tree view by default. You can expand the lower pane to display open handles or mapped DLLs and memory-mapped files. (These are explored in Chapter 5, “Memory management,” and in Chapter 8 in Part 2.) It also shows a tooltip for the process command line and path, which becomes visible when you hover the mouse over the process name. For some types of processes, the tooltip also shows extra information, including the following:
 
-■ The services inside a service-hosting process (for example, Svchost.exe)
-■ The tasks inside a task-hosting process (for example, TaskHostw.exe)
-■ The target of a Rundll32.exe process, used for Control Panel items and other features
+- The services inside a service-hosting process (for example, Svchost.exe)
+- The tasks inside a task-hosting process (for example, TaskHostw.exe)
+- The target of a Rundll32.exe process, used for Control Panel items and other features
 The COM class information when being hosted inside a Dllhost.exe process (also known as the default COM+ surrogate)
 Provider information for Windows Management Instrumentation (WMI) host processes such as WMIPrvSE.exe (see Chapter 8 in Part 2 for more on WMI)
 Package information for Windows Apps processes (processes hosting the Windows Runtime, briefly discussed in “The Windows Runtime” section earlier in this chapter)
@@ -629,10 +467,10 @@ Here are a few steps to walk you through some basic capabilities of Process Expl
 
 A thread is an entity within a process that Windows schedules for execution. Without it, the process's program can't run. A thread includes the following essential components:
 
-■ The contents of a set of CPU registers representing the state of the processor
-■ Two stacks—one for the thread to use while executing in kernel mode and one for executing in user mode
-■ A private storage area called thread-local storage (TLS) for use by subsystems, run-time libraries, and DLLs
-■ A unique identifier called a thread ID (part of an internal structure called a client ID; process IDs and thread IDs are generated out of the same namespace, so they never overlap)
+- The contents of a set of CPU registers representing the state of the processor
+- Two stacks—one for the thread to use while executing in kernel mode and one for executing in user mode
+- A private storage area called thread-local storage (TLS) for use by subsystems, run-time libraries, and DLLs
+- A unique identifier called a thread ID (part of an internal structure called a client ID; process IDs and thread IDs are generated out of the same namespace, so they never overlap)
 
 In addition, threads sometimes have their own security context, or token, which is often used by multithreaded server applications that impersonate the security context of the clients that they serve.
 
@@ -865,11 +703,11 @@ To provide such virtualization services, almost all modern solutions employ the 
 
 Due to its highly privileged nature, and because it has access even greater than the kernel itself, a hypervisor has a distinct advantage that goes beyond merely running multiple guest instances of other operating systems: It can protect and monitor a single host instance to offer assurances and guarantees beyond what the kernel provides. In Windows 10, Microsoft now leverages the Hyper-V hypervisor to provide a new set of services known as virtualization-based security (VBS):
 
-■ **Device Guard** This provides Hypervisor Code Integrity (HVCI) for stronger code-signing guarantees over KMCS alone, and allows for the customization of the signature policy of the Windows OS, for both user-mode and kernel-mode code.
+- **Device Guard** This provides Hypervisor Code Integrity (HVCI) for stronger code-signing guarantees over KMCS alone, and allows for the customization of the signature policy of the Windows OS, for both user-mode and kernel-mode code.
 **Hyper Guard** This protects key kernel-related and hypervisor-related data structures and code.
-■ **Credential Guard** This prevents unauthorized access to domain account credentials and secrets, combined with secure biometrics.
-■ **Application Guard** This provides an even stronger sandbox for the Microsoft Edge browser.
-■ **Host Guardian and Shielded Fabric** These leverage a virtual TPM (v-TPM) to protect a virtual machine from the infrastructure it's running on.
+- **Credential Guard** This prevents unauthorized access to domain account credentials and secrets, combined with secure biometrics.
+- **Application Guard** This provides an even stronger sandbox for the Microsoft Edge browser.
+- **Host Guardian and Shielded Fabric** These leverage a virtual TPM (v-TPM) to protect a virtual machine from the infrastructure it's running on.
 
 Additionally, the Hyper-V hypervisor enables certain key kernel mitigations against exploits and other attackers. The key advantage of all these technologies is that unlike previous kernel-based security improvements, they are not vulnerable to malicious or badly written drivers, regardless of whether they are signed or not. This makes them highly resilient against today's advanced adversaries. This is possible due to the hypervisor's implementation of Virtual Trust Levels (VTLs). Because the normal operating system and its components are in a less privileged mode (VTL 0), but these VBS technologies run at VTL 1 (a higher privilege), they cannot be affected even by kernel mode code. As such, code remains within the realm of the VTL 0 privilege space. In this way, you can think of VTLs as orthogonal to the processor's privilege levels: kernel and user mode exist within each VTL, and the hypervisor manages privileges across VTLs. Chapter 2 covers additional details on the hypervisor-assisted architecture, and Chapter 7 discusses these VBS security mechanisms in detail.
 
@@ -909,9 +747,9 @@ The most fundamental difference between an object and an ordinary data structure
 
 Objects, through the help of a kernel component called the object manager, provide a convenient means for accomplishing the following four important OS tasks:
 
-■ Providing human-readable names for system resources
-■ Sharing resources and data among processes
-■ Protecting resources from unauthorized access
+- Providing human-readable names for system resources
+- Sharing resources and data among processes
+- Protecting resources from unauthorized access
 Reference tracking, which allows the system to recognize when an object is no longer in use so that it can be automatically deallocated
 
 Not all data structures in the Windows OS are objects. Only data that needs to be shared, protected, named, or made visible to user-mode programs (via system services) is placed in objects. Structures used by only one component of the OS to implement internal functions are not objects. Objects and handles (references to instances of an object) are discussed in more detail in Chapter 8 in Part 2.
@@ -922,20 +760,20 @@ Windows was designed from the start to be secure and to meet the requirements of
 
 The core security capabilities of Windows include:
 
-■ Discretionary (need-to-know) and mandatory protection for all shareable system objects, such as files, directories, processes, threads, and so forth
-■ Security auditing for accountability of subjects, or users, and the actions they initiate
-■ User authentication at logon
-■ The prevention of one user from accessing uninitialized resources, such as free memory or disk space, that another user has deallocated
+- Discretionary (need-to-know) and mandatory protection for all shareable system objects, such as files, directories, processes, threads, and so forth
+- Security auditing for accountability of subjects, or users, and the actions they initiate
+- User authentication at logon
+- The prevention of one user from accessing uninitialized resources, such as free memory or disk space, that another user has deallocated
 
 Windows has three forms of access control over objects:
 
-■ **Discretionary access control** This is the protection mechanism that most people think of when they think of OS security. It's the method by which owners of objects (such as files or printers) grant or deny access to others. When users log in, they are given a set of security credentials, or a security context. When they attempt to access objects, their security context is compared to the access control list on the object they are trying to access to determine whether they have permission to perform the requested operation. With Windows Server 2012 and Windows 8, this form of discretionary control is further improved by implementing attributebased access control (also called Dynamic Access Control). However, a resource's access control list does not necessarily identify individual users and groups. Instead, it identifies required
+- **Discretionary access control** This is the protection mechanism that most people think of when they think of OS security. It's the method by which owners of objects (such as files or printers) grant or deny access to others. When users log in, they are given a set of security credentials, or a security context. When they attempt to access objects, their security context is compared to the access control list on the object they are trying to access to determine whether they have permission to perform the requested operation. With Windows Server 2012 and Windows 8, this form of discretionary control is further improved by implementing attributebased access control (also called Dynamic Access Control). However, a resource's access control list does not necessarily identify individual users and groups. Instead, it identifies required
 
 attributes or claims that grant access to a resource, such as “Clearance Level: Top Secret” or “Seniority: 10 Years.” With the ability to populate such attributes automatically by parsing SQL databases and schemas through Active Directory, this significantly more elegant and flexible security model helps organizations avoid cumbersome manual group management and group hierarchies.
 
 **Privileged access control** This is necessary for those times when discretionary access control is not enough. It's a method of ensuring that someone can get to protected objects if the owner isn't available. For example, if an employee leaves a company, the administrator needs a way to gain access to files that might have been accessible only to that employee. In that case, under Windows, the administrator can take ownership of the file so that they can manage its rights as necessary.
 
-■ **Mandatory integrity control** This is required when an additional level of security control is needed to protect objects that are being accessed from within the same user account. It's used for everything from providing part of the sandboxing technology for Windows Apps (see the upcoming discussion), to isolating Protected Mode Internet Explorer (and other browsers) from a user's configuration, to protecting objects created by an elevated administrator account from access by a non-elevated administrator account. (See Chapter 7 for more information on User Account Control.)
+- **Mandatory integrity control** This is required when an additional level of security control is needed to protect objects that are being accessed from within the same user account. It's used for everything from providing part of the sandboxing technology for Windows Apps (see the upcoming discussion), to isolating Protected Mode Internet Explorer (and other browsers) from a user's configuration, to protecting objects created by an elevated administrator account from access by a non-elevated administrator account. (See Chapter 7 for more information on User Account Control.)
 
 Starting with Windows 8, a sandbox called an AppContainer is used to host Windows Apps, which provides isolation with relation to other AppContainers and non–Windows Apps processes. Code in AppContainers can communicate with brokers (non-isolated processes running with the user's credentials) and sometimes other AppContainers or processes through well-defined contracts provided by the Windows Runtime. A canonical example is the Microsoft Edge browser that runs inside an AppContainer and thus provides better protection against malicious code running within its boundaries. Additionally, third-party developers can leverage AppContainers to isolate their own non–Windows Apps applications in similar ways. The AppContainer model forces a significant shift in traditional programming paradigms, moving from the traditional multithreaded single-process application implementation to a multi-process one.
 
@@ -1101,25 +939,25 @@ The Debugging Tools for Windows package contains advanced debugging tools, which
 
 There are four debuggers included in the tools: cdb, ntsd, kd, and WinDbg. All are based on a single debugging engine implemented in DbgEng.dll, which is documented fairly well in the help file for the tools. Here's a brief overview of the debuggers:
 
-■ cdb and ntsd are user-mode debuggers based on a console user interface. The only difference between them is that ntsd opens a new console window if activated from an existing console window, while cdb does not.
-■ kd is a kernel-mode debugger based on a console user interface.
-■ WinDbg can be used as a user-mode or kernel-mode debugger, but not both at the same time. It provides a GUI for the user.
-■ The user-mode debuggers (cdb, ntsd, and WinDbg, when used as such) are essentially equivalent. Usage of one or the other is a matter of preference.
-■ The kernel-mode debuggers (kd and WinDbg, when used as such) are equivalent as well.
+- cdb and ntsd are user-mode debuggers based on a console user interface. The only difference between them is that ntsd opens a new console window if activated from an existing console window, while cdb does not.
+- kd is a kernel-mode debugger based on a console user interface.
+- WinDbg can be used as a user-mode or kernel-mode debugger, but not both at the same time. It provides a GUI for the user.
+- The user-mode debuggers (cdb, ntsd, and WinDbg, when used as such) are essentially equivalent. Usage of one or the other is a matter of preference.
+- The kernel-mode debuggers (kd and WinDbg, when used as such) are equivalent as well.
 
 **User-mode debugging** The debugging tools can also be used to attach to a user-mode process and to examine and/or change process memory. There are two options when attaching to a process:
 
-■ **Invasive** Unless specified otherwise, when you attach to a running process, you use the DebugActiveProcess Windows function to establish a connection between the debugger and the debugee. This permits you to examine and/or change process memory, set breakpoints, and perform other debugging functions. Windows allows you to stop debugging without killing the target process as long as the debugger is detached, not killed.
-■ **Noninvasive** With this option, the debugger simply opens the process with the OpenProcess function. It does not attach to the process as a debugger. This allows you to examine and/or change memory in the target process, but you cannot set breakpoints. This also means it's possible to attach noninvasively even if another debugger is attached invasively.
+- **Invasive** Unless specified otherwise, when you attach to a running process, you use the DebugActiveProcess Windows function to establish a connection between the debugger and the debugee. This permits you to examine and/or change process memory, set breakpoints, and perform other debugging functions. Windows allows you to stop debugging without killing the target process as long as the debugger is detached, not killed.
+- **Noninvasive** With this option, the debugger simply opens the process with the OpenProcess function. It does not attach to the process as a debugger. This allows you to examine and/or change memory in the target process, but you cannot set breakpoints. This also means it's possible to attach noninvasively even if another debugger is attached invasively.
 
 You can also open user-mode process dump files with the debugging tools. User-mode dump files are explained in Chapter 8 in Part 2 in the section on exception dispatching.
 
 **Kernel-mode debugging** As mentioned, there are two debuggers that can be used for kernel debugging: a command-line version (Kd.exe) and a GUI version (Windbg.exe). You can perform three types of kernel debugging with these tools:
 
-■ Open a crash dump file created as a result of a Windows system crash. (See Chapter 15, “Crash dump analysis,” in Part 2 for more information on kernel crash dumps.)
-■ Connect to a live, running system and examine the system state (or set breakpoints if you're debugging device driver code). This operation requires two computers: a target (the system being debugged) and a host (the system running the debugger). The target system can be connected to the host via a null modem cable, an IEEE 1394 cable, a USB 2.0/3.0 debugging cable, or the local network. The target system must be booted in debugging mode. You can configure the system to boot in debugging mode using Bcdedit.exe or Msconfig.exe. (Note that you may have to disable secure boot in the UEFI BIOS settings.) You can also connect through a named pipe—which is useful when debugging Windows 7 or earlier versions through a virtual machine product such as Hyper-V, Virtual Box, or VMWare Workstation—by exposing the guest operating system's serial port as a named pipe device. For Windows 8 and later guests, you should instead use local network debugging by exposing a host-only network using a virtual NIC in the guest operating system. This will result in 1,000x performance gain.
+- Open a crash dump file created as a result of a Windows system crash. (See Chapter 15, “Crash dump analysis,” in Part 2 for more information on kernel crash dumps.)
+- Connect to a live, running system and examine the system state (or set breakpoints if you're debugging device driver code). This operation requires two computers: a target (the system being debugged) and a host (the system running the debugger). The target system can be connected to the host via a null modem cable, an IEEE 1394 cable, a USB 2.0/3.0 debugging cable, or the local network. The target system must be booted in debugging mode. You can configure the system to boot in debugging mode using Bcdedit.exe or Msconfig.exe. (Note that you may have to disable secure boot in the UEFI BIOS settings.) You can also connect through a named pipe—which is useful when debugging Windows 7 or earlier versions through a virtual machine product such as Hyper-V, Virtual Box, or VMWare Workstation—by exposing the guest operating system's serial port as a named pipe device. For Windows 8 and later guests, you should instead use local network debugging by exposing a host-only network using a virtual NIC in the guest operating system. This will result in 1,000x performance gain.
 
-■ Windows systems also allow you to connect to the local system and examine the system state. This is called local kernel debugging. To initiate local kernel debugging with WinDbg, first make sure the system is set to debug mode (for example, by running msconfig.exe, clicking the **Boot** tab, selecting **Advanced Options**, selecting **Debug**, and restarting Windows). Launch WinDbg with admin privileges and open the **File** menu, choose **Kernel Debug**, click the **Local** tab, and then click **OK** (or use bcdedit.exe). Figure 1-6 shows a sample output screen on a 64-bit Windows 10 machine. Some kernel debugger commands do not work when used in local kernel debugging mode, such as setting breakpoints or creating a memory dump with the .dump command. However, the latter can be done with LiveKd, described later in this section.
+- Windows systems also allow you to connect to the local system and examine the system state. This is called local kernel debugging. To initiate local kernel debugging with WinDbg, first make sure the system is set to debug mode (for example, by running msconfig.exe, clicking the **Boot** tab, selecting **Advanced Options**, selecting **Debug**, and restarting Windows). Launch WinDbg with admin privileges and open the **File** menu, choose **Kernel Debug**, click the **Local** tab, and then click **OK** (or use bcdedit.exe). Figure 1-6 shows a sample output screen on a 64-bit Windows 10 machine. Some kernel debugger commands do not work when used in local kernel debugging mode, such as setting breakpoints or creating a memory dump with the .dump command. However, the latter can be done with LiveKd, described later in this section.
 
 ![](images/page_56_image_2.webp)
 

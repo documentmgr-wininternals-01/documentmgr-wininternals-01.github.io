@@ -37,45 +37,23 @@
 
 ![](images/page_20_image_5.webp)
 
-注意 从 Windows 8 开始，无论实际操作系统的版本是什么，Windows API 函数 GetVersionEx 默认返回的操作系统版本号均为 6.2（Windows 8）。（该函数声明已过时。）这是为了尽可能避免兼容性问题，然而这也意味着大部分情况下，检查操作系统版本并不是首选做法。这是因为一些组件是可以单独安装的，并不一定与正式的 Windows 版本一致。如果要了解真实操作系统版本，可间接通过 VerifyVersionInfo 函数获得，或使用新版帮助程序（helper）API 获得，如 IsWindows8OrGreate、IsWindows8Point1OrGreater、IsWindows10OrGreater、IsWindowsServer 等。此外，还可通过可执行文件的清单声明操作系统的兼容性，这种方式可改变该函数返回的结果（详情见 3.8 节）。
+> **注意** 从 Windows 8 开始，无论实际操作系统的版本是什么，Windows API 函数 GetVersionEx 默认返回的操作系统版本号均为 6.2（Windows 8）。（该函数声明已过时。）这是为了尽可能避免兼容性问题，然而这也意味着大部分情况下，检查操作系统版本并不是首选做法。这是因为一些组件是可以单独安装的，并不一定与正式的 Windows 版本一致。如果要了解真实操作系统版本，可间接通过 VerifyVersionInfo 函数获得，或使用新版帮助程序（helper）API 获得，如 IsWindows8OrGreate、IsWindows8Point1OrGreater、IsWindows10OrGreater、IsWindowsServer 等。此外，还可通过可执行文件的清单声明操作系统的兼容性，这种方式可改变该函数返回的结果（详情见 3.8 节）。
 
 若要查看 Windows 版本信息，可使用命令行工具 ver 或图形界面工具 winver。在 Windows 10 Enterprise 版本 1511 上运行 winver 会显示图 1-1 所示的结果。
 
 ![](images/page_20_image_8.webp)
 
-<details>
-<summary>text_image</summary>
-
-About Windows
-Windows10
-Microsoft Windows
-Version 1511 (OS Build 10586.218)
-© 2015 Microsoft Corporation. All rights reserved.
-The Windows 10 Enterprise operating system and its user interface are
-protected by trademark and other pending or existing intellectual property
-rights in the United States and other countries/regions.
-
-This product is licensed under the Microsoft Software License
-Terms to:
-Microsoft Corp.
-Microsoft IT
-
-OK
-</details>
-
 图 1-1 查看 Windows 的版本信息
 
 图 1-1 还显示了 Windows 的编译版本（本例为 10586.218），Windows Insider 成员（注册获得早期预览版 Windows 的用户）会比较关注这些信息。这些信息还有助于管理安全更新，因为可以显示当前安装的补丁级别。
 
-## 1.1.1 Windows 10 和未来的 Windows 版本
+### 1.1.1 Windows 10 和未来的 Windows 版本
 
 微软曾公开宣称:从 Windows 10 开始，将使用比以往更快的节奏更新 Windows。以后不会有官方的 “Windows 11”，而是会通过 Windows Update（或其他企业服务模式）将现有 Windows 10 更新为最新版。截至撰写本文时，Windows 已进行过两次这样的更新:2015 年 11 月（也叫版本 1511，代表发布年份和月份），以及 2016 年 7 月（版本 1607，对外宣传为 “年度更新”）。
 
-![](images/page_21_image_4.webp)
+> **注意** 微软内部依然在通过不同的批次编译 Windows 版本。例如 Windows 10 首发版的开发代号为 Threshold 1，2015 年 11 月更新的代号为 Threshold 2，接下来的 3 次更新分别叫作 Redstone 1（版本 1607）、Redstone 2 和 Redstone 3。
 
-注意 微软内部依然在通过不同的批次编译 Windows 版本。例如 Windows 10 首发版的开发代号为 Threshold 1，2015 年 11 月更新的代号为 Threshold 2，接下来的 3 次更新分别叫作 Redstone 1（版本 1607）、Redstone 2 和 Redstone 3。
-
-## 1.1.2 Windows 10 和 OneCore
+### 1.1.2 Windows 10 和 OneCore
 
 过去多年来，Windows 曾衍生出多种 “变体”。除了最普遍、运行于计算机上的 Windows，还有在 Xbox 360 游戏机上运行的 Windows 2000 分支，以及在 Windows Phone 7 上所运行的 Windows CE（微软的实时操作系统）变体。维护并扩展所有这些基本代码（base code）无疑是很困难的，因此微软决定收敛所有内核，将为不同平台提供支持的二进制文件合并为一套基本代码。首先从 Windows 8 和 Windows Phone 8 开始，这两个系统共用同一个内核（Windows 8.1 和 Windows Phone 8.1 实现了 Windows 运行时 API 的收敛）。在 Windows 10 中收敛工作彻底完成，这个共用的平台叫作 OneCore，可以运行在计算机、手机、Xbox One 游戏机、HoloLens，以及诸如树莓派（Raspberry Pi）2 的物联网（Internet of Things，IoT）设备上。
 
@@ -87,19 +65,15 @@ OK
 
 下面主要介绍 Windows 的基本概念，这些概念是理解后续章节内容的前提条件。后续章节还将深入探讨进程、线程、虚拟内存等概念。
 
-## 1.2.1 Windows API
+### 1.2.1 Windows API
 
 Windows 应用程序编程接口（Application Programming Interface，API）是 Windows操作系统家族的用户模式系统编程接口。64 位 Windows 发布前，32 位 Windows 的编程接口也被称为 Win32 API。这主要是为了将其与最初的 16 位 Windows API 区分开来，后者表示的是 16 位 Windows 的编程接口。本书中 Windows API 这个称呼同时指代 32 位和 64 位 Windows 的编程接口。
 
-![](images/page_22_image_3.webp)
+> **注意** 有时本书会使用 Win32 API 代表 Windows API，但无论如何称呼，均代表 32 位和 64 位变体。
 
-注意 有时本书会使用 Win32 API 代表 Windows API，但无论如何称呼，均代表 32 位和 64 位变体。
+> **注意** Windows SDK 文档中描述了 Windows API（见 1.3.3 节）。该文档包含在所有级别的微软开发者网络（Microsoft Developer Network，MSDN）订阅中。MSDN 是微软为开发者提供的一种支持项目。如果希望了解如何通过 Windows 基础 API 编程，建议阅读 Jeffrey Richter 与 Christophe Nasarre 合著的 Windows via C/C++, Fifth Edition 一书（Microsoft Press, 2007）。
 
-![](images/page_22_image_5.webp)
-
-注意 Windows SDK 文档中描述了 Windows API（见 1.3.3 节）。该文档包含在所有级别的微软开发者网络（Microsoft Developer Network，MSDN）订阅中。MSDN 是微软为开发者提供的一种支持项目。如果希望了解如何通过 Windows 基础 API 编程，建议阅读 Jeffrey Richter 与 Christophe Nasarre 合著的 Windows via C/C++, Fifth Edition 一书（Microsoft Press, 2007）。
-
-## 1. Windows API 的风格
+#### 1. Windows API 的风格
 
 Windows API 最初只包含 C 语言风格的函数。目前，已有数千种此类函数可供开发者使用。在 Windows 诞生之日，C 语言是最自然的选择，因为它可以被视为一个最小公分母（也就是说，也可以通过其他语言访问），并且足够底层，足以用来暴露操作系统服务。但 C 语言的不足之处是函数的绝对数量少以及缺少命名一致性和逻辑分组（如 C++ 命名空间）。这些难题造成的后果之一便是一些较新的 API 使用了不同的 API 机制:组件对象模型（Component Object Model, COM）。
 
@@ -109,11 +83,9 @@ COM 基于两个基本原则。第一个原则是，客户端可通过接口与�
 
 COM 服务器这个称呼通常代表用于实现 COM 类的动态链接库（Dynamic Link Library，DLL）或可执行文件（Executable，EXE）。COM 还提供了与安全性、跨进程排列（marshalling）、线程模型等有关的重要功能。对 COM 的详细介绍已超出了本书范畴，相关信息推荐阅读 Don Box 撰写的 Essential COM（Addison-Wesley, 1998）一书。
 
-![](images/page_22_image_12.webp)
+> **注意** 通过 COM 访问的 API 范例包括 DirectShow、Windows Media Foundation、DirectX、DirectComposition、Windows 图像处理组件（Windows Imaging Component，WIC）以及后台智能传输服务（Background Intelligent Transfer Service，BITS）。
 
-注意 通过 COM 访问的 API 范例包括 DirectShow、Windows Media Foundation、DirectX、DirectComposition、Windows 图像处理组件（Windows Imaging Component，WIC）以及后台智能传输服务（Background Intelligent Transfer Service，BITS）。
-
-## 2. Windows 运行时
+#### 2. Windows 运行时
 
 Windows 8 新增了一种名叫 Windows 运行时的全新 API 和支持运行时（有时也简称为 WinRT，但和基于 ARM 架构的 Windows 操作系统版本——Windows RT 是两回事）。Windows 运行时由平台服务组成，主要面向 Windows 应用（曾被称为 Metro 应用、Modern 应用、Immersive 应用以及 Windows 商店 App）的应用开发者。Windows 应用可运行在不同类型和规格的设备上，从小型的物联网设备到手机、平板电脑、笔记本电脑、台式机，甚至 Xbox One 和 HoloLens 等设备均可支持。
 
@@ -125,11 +97,9 @@ Windows 应用沿袭了一系列新规则，这一点与普通的 Windows 应用
 
 使用 C++、C#（或其他.NET 语言）以及 JavaScript 编写的应用程序可以非常轻松地使用 WinRT API，这要归功于面向这些平台开发的语言项目。对于 C++，微软开发了一个名为 C++/CX 的非标准扩展，可以让 WinRT 类型的使用变得更容易。.NET 的常规 COM 互操作层（配合一些可支持的运行时扩展）可供所有 .NET 语言像纯粹的 .NET 那样以自然简单的方式使用 WinRT API。JavaScript 开发者可使用一个名为 WinJS 的扩展访问 WinRT，不过他们依然需要使用 HTML 构建应用的用户界面。
 
-![](images/page_23_image_8.webp)
+> **注意** 虽然 Windows 应用中可以使用 HTML，但这依然是一种本地客户端应用，而非从 Web 服务器获取数据的 Web 应用程序。
 
-注意 虽然 Windows 应用中可以使用 HTML，但这依然是一种本地客户端应用，而非从 Web 服务器获取数据的 Web 应用程序。
-
-## 3. .NET Framework
+#### 3. .NET Framework
 
 .NET Framework 是 Windows 的一部分。表 1-2 列出了不同版本 Windows 默认安装的 .NET Framework 版本。新版 .NET Framework 也可以安装在旧版本操作系统中。
 
@@ -145,53 +115,35 @@ Windows 应用沿袭了一系列新规则，这一点与普通的 Windows 应用
 
 .NET Framework 包含两个主要组件。
 
-（1）公共语言运行时（Common Language Runtime，CLR）。这是.NET的运行时引擎，其中包含的即时（Just Im Time，JIT）编译器可将公共中间语言（Common Intermediate Language，CIL）指令转换为底层硬件CPU机器语言、垃圾回收器、类型验证、代码访问安全性等内容。它是作为一种COM进程内服务器（DLL）实现的，可使用Windows API提供的各类设施。
-(2).NET Framework 类库（Framework Class Library，FCL）。这是一个庞大的类型集合，用于实现客户端和服务器应用程序通常可能需要的功能，例如用户界面服务、网络、数据库访问等。
+1. 公共语言运行时（Common Language Runtime，CLR）。这是.NET的运行时引擎，其中包含的即时（Just Im Time，JIT）编译器可将公共中间语言（Common Intermediate Language，CIL）指令转换为底层硬件CPU机器语言、垃圾回收器、类型验证、代码访问安全性等内容。它是作为一种COM进程内服务器（DLL）实现的，可使用Windows API提供的各类设施。
+2. .NET Framework 类库（Framework Class Library，FCL）。这是一个庞大的类型集合，用于实现客户端和服务器应用程序通常可能需要的功能，例如用户界面服务、网络、数据库访问等。
 
 通过提供以上功能以及新的高级编程语言（C#、Visual Basic、F#）和支持工具，.NET Framework 可以帮助开发者提升目标应用程序的开发效率并提高安全性和可靠性。.NET Framework 和 Windows 操作系统之间的关系如图 1-2 所示。
 
 ![](images/page_24_image_7.webp)
 
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph LR
-  subgraph User Modes
-  A["用户模式\n(托管代码)"] --> B["NET应用 (EXE)"]
-  A --> C["FCL (.NET程序集) (DLL)"]
-  end
-
-  subgraph Internalization Mode
-  D["用户模式\n(原生代码)"] --> E["CLR (COM DLL服务器)"]
-    F["Windows API DLL"] -.-> E
-  G["内核模式"] --> H["Windows内核"]
-  end
-```
-</details>
-
 图 1-2 .NET Framework 和 Windows 操作系统之间的关系
 
-## 1.2.2 服务、函数和例程
+### 1.2.2 服务、函数和例程
 
 在 Windows 用户文档和编程文档中，很多术语在不同语境下有着不同的含义。例如，“服务”这个词可以代表操作系统中可调用的例程、设备驱动程序，也可以代表某个服务器进程。下文列出了不同术语在本书中的含义。
 
-（1）Windows API 函数。Windows API 中已公开且可调用的子例程，如 CreateProcess、CreateFile 和 GetMessage。
-(2) 原生系统服务（或系统调用）。操作系统中未公开，但可从用户模式调用的底层服务。例如，Windows 的 CreateProcess 函数调用 NtCreateUserProcess 这个内部系统服务可新建一个进程。
-（3）内核支持函数（或例程）。在 Windows 操作系统内部，只能从内核模式（详见本章下文介绍）调用的子例程。例如，设备驱动程序可以调用 ExAllocatePoolWithTag 例程从 Windows 系统堆（也叫作池）中分配内存。
-（4）Windows 服务。由 Windows 服务控制管理器启动的进程。例如，运行在用户模式进程中的 Task Scheduler 服务也可支持 schtasks 命令（类似于 UNIX 中的 at 和 cron 命令）。（注意:虽然注册表将 Windows 设备驱动程序定义为“服务”，但本书并不会这样称呼它。）
-(5) 动态链接库 (DLL)。可调用的子例程相互链接成的二进制文件，使用该子例程的应用程序可动态地加载这样的文件，例如 Msvcrt.dll（C 运行时库）和 Kernel32.dll（Windows API 子系统库之一）。Windows 用户模式组件和应用程序大量使用了 DLL。相比静态库，DLL 的优势在于应用程序可以共享 DLL，Windows 可确保多个应用程序使用的同一个 DLL 只在内存中存在一个副本。注意，.NET 程序集库也会编译为 DLL，但不具备任何非托管的导出的子例程。CLR 会解析编译后的元数据以访问相应的类型和成员。
+1. Windows API 函数。Windows API 中已公开且可调用的子例程，如 CreateProcess、CreateFile 和 GetMessage。
+2. 原生系统服务（或系统调用）。操作系统中未公开，但可从用户模式调用的底层服务。例如，Windows 的 CreateProcess 函数调用 NtCreateUserProcess 这个内部系统服务可新建一个进程。
+3. 内核支持函数（或例程）。在 Windows 操作系统内部，只能从内核模式（详见本章下文介绍）调用的子例程。例如，设备驱动程序可以调用 ExAllocatePoolWithTag 例程从 Windows 系统堆（也叫作池）中分配内存。
+4. Windows 服务。由 Windows 服务控制管理器启动的进程。例如，运行在用户模式进程中的 Task Scheduler 服务也可支持 schtasks 命令（类似于 UNIX 中的 at 和 cron 命令）。（注意:虽然注册表将 Windows 设备驱动程序定义为“服务”，但本书并不会这样称呼它。）
+5. 动态链接库 (DLL)。可调用的子例程相互链接成的二进制文件，使用该子例程的应用程序可动态地加载这样的文件，例如 Msvcrt.dll（C 运行时库）和 Kernel32.dll（Windows API 子系统库之一）。Windows 用户模式组件和应用程序大量使用了 DLL。相比静态库，DLL 的优势在于应用程序可以共享 DLL，Windows 可确保多个应用程序使用的同一个 DLL 只在内存中存在一个副本。注意，.NET 程序集库也会编译为 DLL，但不具备任何非托管的导出的子例程。CLR 会解析编译后的元数据以访问相应的类型和成员。
 
-## 1.2.3 进程
+### 1.2.3 进程
 
 虽然表面上程序和进程看起来较为类似，但其实存在本质差异。程序是一种静态指令序列，而进程是一种容器，其中包含了执行程序实例时会用到的一系列资源。从最高层的抽象来看，一个 Windows 进程可包含下列元素:
 
-(1) 一块私有的虚拟地址空间。可供该进程使用的一系列虚拟内存地址。
-(2) 一个可执行的程序。定义了初始代码和数据，会映射至进程的虚拟地址空间。
-（3）一个已打开句柄的列表。句柄会映射至各种系统资源，例如信号量（semaphore）、同步对象以及可被进程中所有线程访问的文件。
-（4）一个安全上下文。用于确定与进程相关用户、安全组、特权、属性、声明、能力、用户账户控制（User Account Control，UAC）虚拟化状态、会话、受限用户账户状态身份的访问令牌，此外还可包含 AppContainer 标识符和相关沙箱信息。
-(5) 一个进程 ID。唯一标识符，从内部来说属于客户端 ID 标识符的一部分。
-(6) 至少一个执行线程。虽然可以创建 “空的” 进程，但（大部分情况下）全无用处。
+1. 一块私有的虚拟地址空间。可供该进程使用的一系列虚拟内存地址。
+2. 一个可执行的程序。定义了初始代码和数据，会映射至进程的虚拟地址空间。
+3. 一个已打开句柄的列表。句柄会映射至各种系统资源，例如信号量（semaphore）、同步对象以及可被进程中所有线程访问的文件。
+4. 一个安全上下文。用于确定与进程相关用户、安全组、特权、属性、声明、能力、用户账户控制（User Account Control，UAC）虚拟化状态、会话、受限用户账户状态身份的访问令牌，此外还可包含 AppContainer 标识符和相关沙箱信息。
+5. 一个进程 ID。唯一标识符，从内部来说属于客户端 ID 标识符的一部分。
+6. 至少一个执行线程。虽然可以创建 “空的” 进程，但（大部分情况下）全无用处。
 
 很多工具可以帮助我们查看（甚至修改）进程和进程信息。下文实验会演示使用这些工具获得各种进程信息。其中很多工具是 Windows 自带的，一些可通过 Windows 调试工具和 Windows SDK 获取，还有一些可从 Sysinternals 单独下载。很多此类工具可以显示核心进程和线程信息间相互重叠的子集，有时可通过不同的名称来区分。
 
@@ -201,10 +153,10 @@ graph LR
 
 Windows 自带的任务管理器可快速显示系统中运行的进程列表。我们可以通过下列任何一种方式启动该工具。
 
-按快捷键 Ctrl+Shift+Esc。
-右击任务栏并选择 Start Task Manager。
-按快捷键 Ctrl+Alt+Delete 并单击 Start Task Manager 按钮。
-运行可执行文件 Taskmgr.exe。
+- 按快捷键 Ctrl+Shift+Esc。
+- 右击任务栏并选择 Start Task Manager。
+- 按快捷键 Ctrl+Alt+Delete 并单击 Start Task Manager 按钮。
+- 运行可执行文件 Taskmgr.exe。
 
 任务管理器首次启动会打开 “精简模式”，其中只显示顶级可见窗口对应的进程，如图 1-3 所示。
 
@@ -212,69 +164,9 @@ Windows 自带的任务管理器可快速显示系统中运行的进程列表。
 
 ![](images/page_26_image_2.webp)
 
-<details>
-<summary>text_image</summary>
-
-Task Manager
-Microsoft Edge
-Microsoft Outlook (32 bit)
-Microsoft Word (32 bit)
-Paint
-Windows GUI symbolic debugger
-More details
-End task
-</details>
-
 图 1-3 显示进程
 
 ![](images/page_26_image_4.webp)
-
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph LR
-  A["Name"] --> B["2% CPU"]
-  B --> C["36% Memory"]
-  C --> D["0% Disk"]
-  D --> E["0% Network"]
-  
-  subgraph Apps (7)
-    F["Microsoft Edge"]
-    G["Microsoft Outlook (32 bit)"]
-    H["Microsoft Word (32 bit)"]
-    I["Paint"]
-    J["Task Manager"]
-    K["Windows Explorer (7)"]
-    L["Windows GUI symbolic debugger"]
-  end
-  
-  subgraph Background processes (49)
-    M["Application Frame Host"]
-    N["Bonjour Service"]
-    O["Browser_Broker"]
-    P["Calculator"]
-  end
-  
-  style A fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style B fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style C fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style D fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style E fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style F fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style G fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style H fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style I fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style J fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style K fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style L fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style M fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style N fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style O fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style P fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style Q fill:#f9f9f9,stroke:#333,stroke-width:2px
-```
-</details>
 
 图 1-4 Processes 选项卡
 
@@ -282,45 +174,9 @@ Processes 选项卡显示了 4 列信息:CPU、Memory、Disk 和 Network。右�
 
 如果想查看更多进程详情, 可打开 Details 选项卡, 或右击一个进程并选择 Go to Details, 随后即可切换至 Details 选项卡, 并选中指定的进程, 如图 1-5 所示。
 
-![](images/page_26_image_8.webp)
-
-注意 Windows 7 任务管理器的 Processes 选项卡约等于 Windows 8 以上操作系统任务管理器的 Details 选项卡。严格来说，Windows 7 任务管理器的 Application 选项卡显示的是顶级可见窗口而非进程。这些信息现已包含在 Windows 8 以上操作系统任务管理器的 Processes 选项卡中。
+> **注意** Windows 7 任务管理器的 Processes 选项卡约等于 Windows 8 以上操作系统任务管理器的 Details 选项卡。严格来说，Windows 7 任务管理器的 Application 选项卡显示的是顶级可见窗口而非进程。这些信息现已包含在 Windows 8 以上操作系统任务管理器的 Processes 选项卡中。
 
 ![](images/page_27_image_2.webp)
-
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph LR
-  A["Task Manager"] --> B["File Options View"]
-  B --> C["Processes Performance App history Startup Users Details Services"]
-  C --> D["Name PID Status User name CPU Memory (p... Description"]
-  D --> E["ApplicationFrameHo... 1100 Running Administr... 00 3,000 K Application ..."]
-  E --> F["audiodg.exe 840 Running LOCAL SE... 00 3,696 K Windows A..."]
-  F --> G["crrss.exe 404 Running SYSTEM 00 512 K Client Serve..."]
-  G --> H["crrss.exe 492 Running SYSTEM 00 244 K Client Serve..."]
-  H --> I["crrss.exe 2404 Running SYSTEM 00 472 K Client Serve..."]
-  I --> J["dwm.exe 904 Running DWM-1 00 1,644 K Desktop Wi..."]
-  J --> K["dwm.exe 2680 Running DWM-2 00 18,936 K Desktop Wi..."]
-  K --> L["explorer.exe 1320 Running Administr... 00 24,352 K Windows Ex..."]
-  L --> M["LogonUI.exe 896 Running SYSTEM 00 4,748 K Windows Lo..."]
-  M --> N["Isass.exe 612 Running SYSTEM 00 3,744 K Local Securi..."]
-  N --> O["MBAMAgent.exe 1944 Running SYSTEM 00 712 K MBAMAgent"]
-  O --> P["MpCmdRun.exe 1356 Running NETWORK... 00 1,328 K Microsoft M..."]
-  P --> Q["MsMpEng.exe 2100 Running SYSTEM 00 48,800 K Antimalwar..."]
-  Q --> R["MSOIDSVC.EXE 2020 Running SYSTEM 00 1,360 K Microsoft® ..."]
-  R --> S["MSOIDSVCM.EXE 2520 Running SYSTEM 00 264 K Microsoft® ..."]
-  S --> T["mspaint.exe 5464 Running Administr... 00 22,276 K Paint"]
-  T --> U["NisSrv.exe 3028 Running LOCAL SE... 00 92 K Microsoft N..."]
-  U --> V["OfficeClickToRun.exe 1712 Running SYSTEM 00 14,444 K Microsoft O..."]
-  V --> W["OneDrive.exe 4224 Running Administr... 00 1,756 K Microsoft O..."]
-  W --> X["rdpclip.exe 352 Running Administr... 00 1,312 K RDP Clipbo..."]
-  X --> Y["RuntimeBroker.exe 4016 Running Administr... 00 6,436 K Runtime Br..."]
-  Y --> Z["SearchFilterHost.exe 5064 Running SYSTEM 00 1,124 K Microsoft W..."]
-  Z --> AA["SearchIndexer.exe 3780 Running SYSTEM 00 9,820 K Microsoft W"]
-```
-</details>
 
 图 1-5 Details 选项卡
 
@@ -330,39 +186,17 @@ Details 选项卡也可以显示进程信息，但会以更紧凑的方式显示
 
 ![](images/page_27_image_6.webp)
 
-<details>
-<summary>text_image</summary>
-
-Select columns
-Select the columns that will appear in the table.
-Package name
-PID
-Status
-User name
-Session ID
-CPU
-CPU time
-Cycle
-Working set (memory)
-Peak working set (memory)
-Working set delta (memory)
-OK	Cancel
-</details>
-
 图 1-6 列表
 
 一些重要的列包括以下几项。
 
-(1) Threads。Threads列显示了每个进程中的线程数量。通常数值至少应该为1，因为无法直接创建不包含任何线程的进程（并且这样的进程本来也毫无用处）。如果某个进程显示为包含零个线程，通常意味着因为一些情况该进程无法删除，这很可能是因为驱动程序的代码有瑕疵。
-
-(2) Handles。Handles 列显示了该进程内部的线程所打开的内核对象句柄数量。（详见本章下文以及卷 2 第 8 章。）
-(3) Status。Status 列有些难理解。对于不提供任何用户界面的进程, 通常会显示为 “Running”, 不过其中的线程可能正在等待其他操作, 例如内核对象正在等待信号,或等待其他 I/O 操作完成。此外, 这里还可能显示为 “Suspended”, 这意味着进程中的所有线程都处于挂起状态。进程本身通常不太可能处于这种状态, 但可通过编程的方式,对进程调用未公开的 NtSuspendProcessnative API 实现, 此时通常可以使用某些工具 (例如下文将要介绍的 Process Explorer 就提供了相应选项)。对于创建了用户界面的进程,“Running” 状态意味着界面是可响应的。换句话说, 线程创建的窗口正在等待 UI (从技术角度来说, 其实是线程所关联的消息队列) 输入。“Suspended” 状态意味着与非 UI 时的情况相同。但是对 Windows 应用 (承载了 Windows 运行时) 而言, “Suspended”通常意味着由于被用户最小化, 应用丢失了自己的 “前端” 状态。此类进程会在最小化 5s 之后挂起, 随后便不再消耗 CPU 和网络资源, 进而可以让其他前端应用获得计算机的所有资源。对于平板电脑和手机等由电池驱动的设备这一点非常重要。卷 2 第 9 章将详细介绍这个机制以及其他相关机制。状态还有可能显示为 “Not Responding”, 这可能是因为创建了用户界面的进程中的线程已经至少 5s 没有在自己的消息队列中检查与 UI 有关的活动。进程 (实际上是拥有该窗口的线程) 可能正在忙于执行某些 CPU 密集型工作,或完全停下等待其他操作 (例如等待 I/O 操作完成)。无论什么原因, 此时界面会冻结,Windows 会将对应的窗口褪色显示, 并在标题栏添加 “(Not Responding)” 的字样。
+1. Threads。Threads列显示了每个进程中的线程数量。通常数值至少应该为1，因为无法直接创建不包含任何线程的进程（并且这样的进程本来也毫无用处）。如果某个进程显示为包含零个线程，通常意味着因为一些情况该进程无法删除，这很可能是因为驱动程序的代码有瑕疵。
+2. Handles。Handles 列显示了该进程内部的线程所打开的内核对象句柄数量。（详见本章下文以及卷 2 第 8 章。）
+3. Status。Status 列有些难理解。对于不提供任何用户界面的进程, 通常会显示为 “Running”, 不过其中的线程可能正在等待其他操作, 例如内核对象正在等待信号,或等待其他 I/O 操作完成。此外, 这里还可能显示为 “Suspended”, 这意味着进程中的所有线程都处于挂起状态。进程本身通常不太可能处于这种状态, 但可通过编程的方式,对进程调用未公开的 NtSuspendProcessnative API 实现, 此时通常可以使用某些工具 (例如下文将要介绍的 Process Explorer 就提供了相应选项)。对于创建了用户界面的进程,“Running” 状态意味着界面是可响应的。换句话说, 线程创建的窗口正在等待 UI (从技术角度来说, 其实是线程所关联的消息队列) 输入。“Suspended” 状态意味着与非 UI 时的情况相同。但是对 Windows 应用 (承载了 Windows 运行时) 而言, “Suspended”通常意味着由于被用户最小化, 应用丢失了自己的 “前端” 状态。此类进程会在最小化 5s 之后挂起, 随后便不再消耗 CPU 和网络资源, 进而可以让其他前端应用获得计算机的所有资源。对于平板电脑和手机等由电池驱动的设备这一点非常重要。卷 2 第 9 章将详细介绍这个机制以及其他相关机制。状态还有可能显示为 “Not Responding”, 这可能是因为创建了用户界面的进程中的线程已经至少 5s 没有在自己的消息队列中检查与 UI 有关的活动。进程 (实际上是拥有该窗口的线程) 可能正在忙于执行某些 CPU 密集型工作,或完全停下等待其他操作 (例如等待 I/O 操作完成)。无论什么原因, 此时界面会冻结,Windows 会将对应的窗口褪色显示, 并在标题栏添加 “(Not Responding)” 的字样。
 
 每个进程还会指向自己的父进程（父进程可以是创建者进程，但也并非总是如此）。如果父进程已经不存在，这些信息将不再更新。因此进程有可能指向不存在的父进程。但这并不会造成问题，因为任何进程的运行都不依赖父进程信息的有效与否。Process Explorer 会考虑父进程的启动时间，以避免将子进程附加到重用的进程 ID 上。下列实验将演示这一行为。
 
-![](images/page_28_image_6.webp)
-
-注意 父进程为何会不同于创建者进程？某些情况下，一些进程看似是由某个用户应用程序创建的，创建过程中可能用到了代理（broker）或帮助程序（helper），此时由进程负责调用进程创建 API。这种情况下，将代理进程显示为创建者进程可能会造成混淆（甚至有时是错误的，例如需要集成句柄或地址空间时），此时会“重新认父”，详情可参阅第 7 章中的例子。
+> **注意** 父进程为何会不同于创建者进程？某些情况下，一些进程看似是由某个用户应用程序创建的，创建过程中可能用到了代理（broker）或帮助程序（helper），此时由进程负责调用进程创建 API。这种情况下，将代理进程显示为创建者进程可能会造成混淆（甚至有时是错误的，例如需要集成句柄或地址空间时），此时会“重新认父”，详情可参阅第 7 章中的例子。
 
 ## 实验:查看进程树
 
@@ -377,55 +211,52 @@ wininit.exe (524)
   services.exe (648)
     svchost.exe (736)
       unsecapp.exe (2516)
-```
-
-```vba
-WmiPrvSE.exe (2860)
-WmiPrvSE.exe (2512)
-RuntimeBroker.exe (3104)
-SkypeHost.exe (2776)
-ShellExperienceHost.exe (3760) Windows Shell Experience Host
-ApplicationFrameHost.exe (2848) OleMainThreadWndName
-SearchUI.exe (3504) Cortana
-WmiPrvSE.exe (1576)
-TiWorker.exe (6032)
-wuapihost.exe (5088)
-svchost.exe (788)
-svchost.exe (932)
-svchost.exe (960)
-svchost.exe (976)
-svchost.exe (68)
-svchost.exe (380)
-VSSVC.exe (1124)
-svchost.exe (1176)
-sihost.exe (3664)
-taskhostw.exe (3032) Task Host Window
-svchost.exe (1212)
-svchost.exe (1636)
-spoolsv.exe (1644)
-svchost.exe (1936)
-OfficeClickToRun.exe (1324)
-MSOIDSVC.EXE (1256)
-MSOIDSVCM.EXE (2264)
-MBAMAgent.exe (2072)
-MsMpEng.exe (2116)
-SearchIndexer.exe (1000)
-SearchProtocolHost.exe (824)
-svchost.exe (3328)
-svchost.exe (3428)
-svchost.exe (4400)
-svchost.exe (4360)
-svchost.exe (3720)
-TrustedInstaller.exe (6052)
-lsass.exe (664)
+      WmiPrvSE.exe (2860)
+      WmiPrvSE.exe (2512)
+      RuntimeBroker.exe (3104)
+      SkypeHost.exe (2776)
+      ShellExperienceHost.exe (3760) Windows Shell Experience Host
+      ApplicationFrameHost.exe (2848) OleMainThreadWndName
+      SearchUI.exe (3504) Cortana
+      WmiPrvSE.exe (1576)
+      TiWorker.exe (6032)
+      wuapihost.exe (5088)
+    svchost.exe (788)
+    svchost.exe (932)
+    svchost.exe (960)
+    svchost.exe (976)
+    svchost.exe (68)
+    svchost.exe (380)
+    VSSVC.exe (1124)
+    svchost.exe (1176)
+      sihost.exe (3664)
+      taskhostw.exe (3032) Task Host Window
+    svchost.exe (1212)
+    svchost.exe (1636)
+    spoolsv.exe (1644)
+    svchost.exe (1936)
+    OfficeClickToRun.exe (1324)
+    MSOIDSVC.EXE (1256)
+      MSOIDSVCM.EXE (2264)
+    MBAMAgent.exe (2072)
+    MsMpEng.exe (2116)
+    SearchIndexer.exe (1000)
+      SearchProtocolHost.exe (824)
+    svchost.exe (3328)
+    svchost.exe (3428)
+    svchost.exe (4400)
+    svchost.exe (4360)
+    svchost.exe (3720)
+    TrustedInstaller.exe (6052)
+  lsass.exe (664)
 csrss.exe (536)
 winlogon.exe (600)
-dwm.exe (1100) DWM Notification Window
+  dwm.exe (1100) DWM Notification Window
 explorer.exe (3148) Program Manager
-OneDrive.exe (4448)
-cmd.exe (5992) C:\windows\system32\cmd.exe - tlist /t
-conhost.exe (3120) CicMarshalWnd
-tlist.exe (5888)
+  OneDrive.exe (4448)
+  cmd.exe (5992) C:\windows\system32\cmd.exe - tlist /t
+    conhost.exe (3120) CicMarshalWnd
+    tlist.exe (5888)
 SystemSettingsAdminFlows.exe (4608)
 ```
 
@@ -435,76 +266,24 @@ SystemSettingsAdminFlows.exe (4608)
 
 若要证明 Windows 只记录父进程 ID，不再向上记录祖父进程，可进行下列实验。
 
-（1）按快捷键 Win 键+R，输入 cmd 并按 Enter 键，打开命令提示符窗口。
-
-(2) 输入 title Parent 将窗口的标题改为 Parent。
-
-（3）输入 start cmd 打开第二个命令提示符窗口。
-
-（4）在第二个命令提示符窗口中输入 title Child。
-
-（5）在第二个命令提示符窗口中输入 mspaint，启动画图工具。
-
-(6) 返回第二个命令提示符窗口，输入 exit。注意，画图工具并不会退出。
-
-(7) 按快捷键 Ctrl+Shift+Esc 打开任务管理器。
-
-（8）如果任务管理器处于精简模式，单击 More details 按钮。
-
-(9) 打开 Processes 选项卡。
-
-（10）找到 Windows 命令处理程序并展开该节点，随后可以看到 Parent 这个标题，如图 1-7 所示。
+1. 按快捷键 Win 键+R，输入 cmd 并按 Enter 键，打开命令提示符窗口。
+2. 输入 title Parent 将窗口的标题改为 Parent。
+3. 输入 start cmd 打开第二个命令提示符窗口。
+4. 在第二个命令提示符窗口中输入 title Child。
+5. 在第二个命令提示符窗口中输入 mspaint，启动画图工具。
+6. 返回第二个命令提示符窗口，输入 exit。注意，画图工具并不会退出。
+7. 按快捷键 Ctrl+Shift+Esc 打开任务管理器。
+8. 如果任务管理器处于精简模式，单击 More details 按钮。
+9. 打开 Processes 选项卡。
+10. 找到 Windows 命令处理程序并展开该节点，随后可以看到 Parent 这个标题，如图 1-7 所示。
 
 ![](images/page_30_image_12.webp)
 
-<details>
-<summary>flowchart</summary>
-
-```mermaid
-graph TD
-  A["Task Manager"] --> B["File Options View"]
-  C["Processes Performance App history Startup Users Details Services"] --> D["Name"]
-  D --> E["6% CPU 32% Memory 2% Disk 0% Network"]
-  E --> F["Microsoft Edge 0% 22.3 MB 0 MB/s 0 Mbps"]
-  F --> G["Microsoft Outlook (32 bit) 0% 153.6 MB 0.1 MB/s 0 Mbps"]
-  G --> H["Microsoft Word (32 bit) 0.1% 100.2 MB 0 MB/s 0 Mbps"]
-  H --> I["Paint 0% 9.5 MB 0 MB/s 0 Mbps"]
-  I --> J["Settings 0% 15.2 MB 0 MB/s 0 Mbps"]
-  J --> K["Skype (32 bit) 0% 91.5 MB 0 MB/s 0 Mbps"]
-  K --> L["Task Manager 0.2% 14.8 MB 0 MB/s 0 Mbps"]
-  L --> M["Windows Command Processor 0% 0.4 MB 0 MB/s 0 Mbps"]
-  M --> N["Parent"]
-  N --> O["Windows Explorer (3) 0.1% 523.7 MB 0 MB/s 0 Mbps"]
-  O --> P["Background processes (123)"]
-  P --> Q["64-bit Synaptics Pointing Enhance... 0% 0.8 MB 0 MB/s 0 Mbps"]
-  Q --> R["Adobe® Flash® Player Utility 0% 2.4 MB 0 MB/s 0 Mbps"]
-  R --> S["Alarms & Clock 0% 0.5 MB 0 MB/s 0 Mbps"]
-  
-  style A fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style D fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style F fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style G fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style H fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style I fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style J fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style K fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style L fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style M fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style N fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style O fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style P fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style Q fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style R fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style S fill:#f9f9f9,stroke:#333,stroke-width:2px
-  style T fill:#f9f9f9,stroke:#333,stroke-width:2px
-```
-</details>
-
 图 1-7 显示 Parent 标题
 
-(11) 右击 Windows Command Processor，选择 Go to Details。
-(12) 右击 cmd.exe 进程并选择 End Process Tree。
-（13）在任务管理器的 Confirmation 对话框中单击 End Process Tree。
+11. 右击 Windows Command Processor，选择 Go to Details。
+12. 右击 cmd.exe 进程并选择 End Process Tree。
+13. 在任务管理器的 Confirmation 对话框中单击 End Process Tree。
 
 第一个命令提示符窗口会自动消失，但依然可以看到画图工具的窗口，因为画图工具是被我们终止的命令提示符进程的孙进程。由于中间进程（画图工具的父进程）已被终止，因此父进程和孙进程之间没有链接。
 
